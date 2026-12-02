@@ -59,7 +59,7 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 2. Clone deze repo in de `htdocs`- of `www`-map (zie `docs/WERKWIJZE.md`).
 3. Kopieer `includes/config.example.php` naar `includes/config.php` en vul je databasegegevens in.
 4. Importeer `database/schema.sql` en daarna `database/seed.sql` via phpMyAdmin.
-5. 5. Surf naar `http://localhost/Pechverhelping-PechPilot/`.
+5. Surf naar `http://localhost/Pechverhelping-PechPilot/`.
 
 ## Team
 
