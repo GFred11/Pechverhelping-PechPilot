@@ -8,7 +8,7 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 | | |
 |---|---|
 | 🌐 **Live URL** | _invullen zodra online_ |
-| 📋 **Projectbord** | _link naar GitHub Project (publiek)_ |
+| 📋 **Projectbord** | https://github.com/users/GFred11/projects/4 |
 | 🎨 **Design (Figma)** | https://www.figma.com/design/xvAltRVd2w9HApRYl0R5R1/Pechverhelping-design |
 | 🎬 **Demovideo** | _unlisted link, max. 5 min_ |
 
@@ -59,13 +59,13 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 2. Clone deze repo in de `htdocs`- of `www`-map (zie `docs/WERKWIJZE.md`).
 3. Kopieer `includes/config.example.php` naar `includes/config.php` en vul je databasegegevens in.
 4. Importeer `database/schema.sql` en daarna `database/seed.sql` via phpMyAdmin.
-5. Surf naar `http://localhost/pechverhelping/`.
+5. 5. Surf naar `http://localhost/Pechverhelping-PechPilot/`.
 
 ## Team
 
 | Naam | GitHub | Pakket |
 |---|---|---|
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| Godfred | [@GFred11](https://github.com/GFred11) | A – Accounts & klantbeheer + projectleider |
+| Jasper | [@Jaspxr07](https://github.com/Jaspxr07) | B – Klant: pech melden |
+| Victor | [@VictorCoremans](https://github.com/VictorCoremans) | C – Dépanneur + online zetten |
+| Angelo | [@AngeloCrvll](https://github.com/AngeloCrvll) | D – Database, OOP & dispatch |
