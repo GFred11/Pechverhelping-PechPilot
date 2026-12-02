@@ -3,6 +3,7 @@
 #  Maakt labels, sprints (milestones) en alle issues aan in jullie repo.
 #
 #  1. Vul hieronder de GitHub-gebruikersnamen in (na jullie bespreking).
+#     Werkt ook met de oude bash 3.2 van macOS.
 #     Laat je ze leeg, dan worden de issues aangemaakt zonder assignee
 #     en kunnen jullie dat later op GitHub doen.
 #  2. In Git Bash / Terminal, IN de map van de repo:
@@ -13,13 +14,12 @@
 # =====================================================================
 set -u
 
-declare -A WIE=(
-  [A]=""        # Pakket A – Accounts & klantbeheer      bv. [A]="gfred"
-  [B]=""        # Pakket B – Klant: pech melden
-  [C]=""        # Pakket C – Dépanneur + online zetten
-  [D]=""        # Pakket D – Database, OOP & dispatch
-  [LEIDER]=""   # Projectleider (bord, README, video, eindfactuur)
-)
+# GitHub-GEBRUIKERSNAMEN (niet de echte namen!) – zie repo → Settings → Collaborators
+WIE_A="GFred11"   # Godfred – Pakket A: Accounts & klantbeheer
+WIE_B="Jaspxr07"       # Jasper  – Pakket B: Klant, pech melden
+WIE_C="VictorCoremans"   # Victor  – Pakket C: Dépanneur + online
+WIE_D="AngeloCrvll"     # Angelo  – Pakket D: Database, OOP & dispatch
+WIE_LEIDER="GFred11"  # Godfred – projectleider
 
 FIGMA="https://www.figma.com/design/xvAltRVd2w9HApRYl0R5R1/Pechverhelping-design"
 
@@ -67,7 +67,9 @@ issue() {
   [ -n "${5:-}" ] && body+=$'\n\n### Design\n'"$5 → $FIGMA"
   local args=(--title "$1" --label "$2,pakket ${4/LEIDER/A}" --milestone "$3" --body "$body")
   [ "$4" = "LEIDER" ] && args=(--title "$1" --label "$2" --milestone "$3" --body "$body")
-  [ -n "${WIE[$4]}" ] && args+=(--assignee "${WIE[$4]}")
+  local who=""
+  case "$4" in A) who="$WIE_A";; B) who="$WIE_B";; C) who="$WIE_C";; D) who="$WIE_D";; LEIDER) who="$WIE_LEIDER";; esac
+  [ -n "$who" ] && args+=(--assignee "$who")
   gh issue create "${args[@]}" >/dev/null && echo "  ✔ [$4] $1" || echo "  ✘ MISLUKT: $1"
 }
 
