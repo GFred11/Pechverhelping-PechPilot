@@ -1,0 +1,40 @@
+name: Taak
+description: Een stuk werk (scherm, klasse, functie, setup)
+labels: []
+body:
+  - type: textarea
+    id: omschrijving
+    attributes:
+      label: Omschrijving
+      description: Wat moet er gebouwd worden en waarom? (1–3 zinnen)
+    validations:
+      required: true
+  - type: input
+    id: design
+    attributes:
+      label: Design
+      description: Welk Figma-scherm? bv. K6 · Pech melden
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptatiecriteria
+      description: Wanneer is deze taak klaar? Gebruik checkboxes.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: technisch
+    attributes:
+      label: Technisch
+      description: Welke klassen, methodes, tabellen of AJAX-endpoints?
+  - type: dropdown
+    id: grootte
+    attributes:
+      label: Grootte
+      options:
+        - S (een paar uur)
+        - M (± een dag)
+    validations:
+      required: true

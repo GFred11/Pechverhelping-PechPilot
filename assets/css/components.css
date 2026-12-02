@@ -1,0 +1,27 @@
+/* Herbruikbare componenten – zie issue "Componenten in CSS".
+   Eén voorbeeld staat er al: de primaire knop. Werk de rest uit volgens Figma. */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 56px;
+    padding: 0 var(--space-6);
+    border: 0;
+    border-radius: var(--radius-m);
+    font: 700 var(--fs-body-l) / 1 var(--font);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn--primary {
+    background: var(--yellow-500);
+    color: var(--black);
+}
+.btn--primary:hover {
+    background: var(--yellow-600);
+}
+
+/* TODO: .btn--secondary, .btn--dark, .btn--ghost, .btn--m
+   TODO: .input, .badge (nieuw/onderweg/afgerond/geannuleerd/neutraal), .card, .bottom-nav, .sidebar */

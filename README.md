@@ -1,0 +1,71 @@
+# PechPilot – Pechverhelping
+
+Groepsproject XD: een webapplicatie voor een pechverhelpingsdienst, gebouwd in **PHP (OOP) + MySQL**.
+Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de medewerker stuurt een dépanneur uit, en de dépanneur sluit het dossier af. Het bedrijf volgt klanten, pechverhelpers en winst op.
+
+## Links
+
+| | |
+|---|---|
+| 🌐 **Live URL** | _invullen zodra online_ |
+| 📋 **Projectbord** | _link naar GitHub Project (publiek)_ |
+| 🎨 **Design (Figma)** | https://www.figma.com/design/xvAltRVd2w9HApRYl0R5R1/Pechverhelping-design |
+| 🎬 **Demovideo** | _unlisted link, max. 5 min_ |
+
+## Testaccounts
+
+| Rol | E-mail | Wachtwoord |
+|---|---|---|
+| Admin / medewerker | admin@admin.com | Admin |
+| Klant | user@user.com | User |
+| Pechverhelper | _invullen_ | _invullen_ |
+
+## Bedrijfsregels
+
+| Regel | Waarde |
+|---|---|
+| Jaarabonnement | €200 excl. btw (21% btw → €242 incl.) |
+| Klant worden | enkel als een medewerker de klant invoert en activeert |
+| Inbegrepen oproepen per jaar | 3 |
+| Extra oproep (4e en volgende) | €80 voor de klant |
+| Kost per afgehandelde oproep voor het bedrijf | €100 (uitbetaling aan de dépanneur) |
+
+## Techniek & regels
+
+- **OOP**: alle logica en queries zitten in klassen in `classes/` (private properties, getters/setters, PDO). Pagina's roepen enkel methodes op.
+- **Veiligheid**: prepared statements (geen SQL-injectie), `htmlspecialchars()` op alle output (geen XSS).
+- **AJAX**: elk teamlid bouwt minstens 1 AJAX-feature (endpoints in `ajax/`, die JSON teruggeven).
+- **Git**: [conventional commits](https://www.conventionalcommits.org/), 1 branch per issue, merge via pull request met `closes #nr`.
+
+## Mappenstructuur
+
+```
+├── bootstrap.php          Sessie + config + autoload van klassen (bovenaan elke pagina)
+├── index.php              Startpagina
+├── classes/               OOP: Db, User, Customer, Vehicle, Subscription, AssistanceCall, …
+├── ajax/                  AJAX-endpoints (geven JSON terug)
+├── klant/                 Schermen voor de klant
+├── pechverhelper/         Schermen voor de dépanneur
+├── admin/                 Schermen voor de medewerker
+├── includes/              Herbruikbare stukken HTML (head, nav, sidebar) + config
+├── assets/css|js|img/     variables.css (design tokens), base.css, components.css, main.js
+├── database/              schema.sql + seed.sql
+└── docs/                  WERKWIJZE.md · TAAKVERDELING.md · ANALYSE.md
+```
+
+## Lokaal opstarten
+
+1. Installeer **XAMPP**, **Laragon** of **MAMP**.
+2. Clone deze repo in de `htdocs`- of `www`-map (zie `docs/WERKWIJZE.md`).
+3. Kopieer `includes/config.example.php` naar `includes/config.php` en vul je databasegegevens in.
+4. Importeer `database/schema.sql` en daarna `database/seed.sql` via phpMyAdmin.
+5. Surf naar `http://localhost/pechverhelping/`.
+
+## Team
+
+| Naam | GitHub | Pakket |
+|---|---|---|
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |

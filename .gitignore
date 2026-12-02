@@ -1,0 +1,17 @@
+# Eigen instellingen (wachtwoorden!) nooit pushen
+includes/config.php
+
+# Systeembestanden
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Logs en tijdelijke bestanden
+*.log
+node_modules/

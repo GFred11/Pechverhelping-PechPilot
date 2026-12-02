@@ -1,0 +1,28 @@
+name: Bug
+description: Iets werkt niet zoals het zou moeten
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: wat
+    attributes:
+      label: Wat gebeurt er?
+    validations:
+      required: true
+  - type: textarea
+    id: verwacht
+    attributes:
+      label: Wat zou er moeten gebeuren?
+    validations:
+      required: true
+  - type: textarea
+    id: stappen
+    attributes:
+      label: Stappen om het opnieuw te krijgen
+      value: |
+        1.
+        2.
+  - type: input
+    id: waar
+    attributes:
+      label: Waar? (localhost of live URL + pagina)

@@ -1,0 +1,30 @@
+/* Basisstijlen – reset + typografie. Componenten (knoppen, kaarten…) komen in components.css */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: var(--fs-body-l);
+    line-height: 1.5;
+    color: var(--black);
+    background: var(--gray-50);
+}
+
+h1, h2, h3 {
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+img {
+    max-width: 100%;
+    display: block;
+}
