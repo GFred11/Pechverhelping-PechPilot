@@ -35,7 +35,7 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 - **OOP**: alle logica en queries zitten in klassen in `classes/` (private properties, getters/setters, PDO). Pagina's roepen enkel methodes op.
 - **Veiligheid**: prepared statements (geen SQL-injectie), `htmlspecialchars()` op alle output (geen XSS).
 - **AJAX**: elk teamlid bouwt minstens 1 AJAX-feature (endpoints in `ajax/`, die JSON teruggeven).
-- **Git**: [conventional commits](https://www.conventionalcommits.org/), 1 branch per issue, merge via pull request met `closes #nr`.
+- **Git & AI-workflow**: elk werk start met een issue (template *Nieuwe taak*), branch `naam/issueN`, commits met `Refs #N`, laatste commit `Fixes #N` + reflectie, merge via pull request. Regels voor de AI-assistent staan in `AGENTS.md`. Uitleg: `docs/WERKWIJZE.md`.
 
 ## Mappenstructuur
 
