@@ -16,10 +16,16 @@ class Db
     public static function getConnection(): PDO
     {
         if (self::$conn === null) {
+            $host = getenv('MYSQLHOST') ?: (defined('DB_HOST') ? DB_HOST : 'localhost');
+            $port = getenv('MYSQLPORT') ?: (defined('DB_PORT') ? DB_PORT : 3306);
+            $name = getenv('MYSQLDATABASE') ?: (defined('DB_NAME') ? DB_NAME : 'pechverhelping');
+            $user = getenv('MYSQLUSER') ?: (defined('DB_USER') ? DB_USER : 'root');
+            $pass = getenv('MYSQLPASSWORD') ?: (defined('DB_PASS') ? DB_PASS : '');
+
             self::$conn = new PDO(
-                'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4',
-                DB_USER,
-                DB_PASS,
+                "mysql:host=$host;port=$port;dbname=$name;charset=utf8mb4",
+                $user,
+                $pass,
                 [
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
