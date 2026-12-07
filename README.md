@@ -17,8 +17,13 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 | Rol | E-mail | Wachtwoord |
 |---|---|---|
 | Admin / medewerker | admin@admin.com | Admin |
-| Klant | user@user.com | User |
-| Pechverhelper | _invullen_ | _invullen_ |
+| Klant (0 oproepen) | user@user.com | User |
+| Dépanneur | depanneur1@pechpilot.test | Depanneur1 |
+| Dépanneur | depanneur2@pechpilot.test | Depanneur2 |
+| Klant (1 oproep) | klant1@pechpilot.test | Klant1 |
+| Klant (3 oproepen) | klant3@pechpilot.test | Klant3 |
+| Klant (4 oproepen) | klant4@pechpilot.test | Klant4 |
+| Klant (niet geactiveerd) | inactief@pechpilot.test | Inactief |
 
 ## Bedrijfsregels
 
