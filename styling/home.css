@@ -455,6 +455,117 @@ a {
   font-weight: 700;
 }
 
+.invoice-heading h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.invoice-heading p {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--fs-body-m);
+}
+
+.invoice-overview .icon {
+  color: var(--yellow);
+}
+
+.invoice-total {
+  margin-top: var(--space-2);
+  font-size: var(--fs-kpi);
+  font-weight: 700;
+}
+
+.invoice-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.invoice-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: inherit;
+  list-style: none;
+  cursor: pointer;
+}
+
+.invoice-summary::-webkit-details-marker {
+  display: none;
+}
+
+.invoice-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--gray-100);
+}
+
+.invoice-description,
+.invoice-payment {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--fs-body-m);
+}
+
+.invoice-description time,
+.invoice-detail {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.invoice-payment {
+  justify-items: end;
+}
+
+.invoice-payment strong {
+  white-space: nowrap;
+}
+
+.status-open {
+  background: var(--yellow-100);
+  color: var(--gray-700);
+}
+
+.invoice-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.invoice-card[open] .invoice-chevron {
+  transform: rotate(180deg);
+}
+
+.invoice-detail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border);
+}
+
+.invoice-detail dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 345px) {
+  .invoice-summary {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .invoice-icon {
+    display: none;
+  }
+}
+
 @media (max-width: 359px) {
   .help-card,
   .membership {

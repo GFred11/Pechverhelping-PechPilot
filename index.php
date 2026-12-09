@@ -1,5 +1,25 @@
 <?php
 require_once __DIR__ . '/bootstrap.php';
+
+$showInvoices = ($_GET['pagina'] ?? '') === 'facturen';
+$invoiceExamples = [
+    [
+        'number' => 'PP-2026-0038',
+        'description' => 'Extra pechoproep',
+        'date' => '2026-11-18',
+        'dateLabel' => '18 nov 2026',
+        'amount' => '€ 80,00',
+        'paid' => false,
+    ],
+    [
+        'number' => 'PP-2026-0014',
+        'description' => 'Jaarlidmaatschap',
+        'date' => '2026-01-14',
+        'dateLabel' => '14 jan 2026',
+        'amount' => '€ 120,00',
+        'paid' => true,
+    ],
+];
 ?>
 <!doctype html>
 <html lang="nl-BE">
@@ -9,7 +29,7 @@ require_once __DIR__ . '/bootstrap.php';
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>PechPilot – Home</title>
+    <title>PechPilot – <?= $showInvoices ? 'Facturen' : 'Home' ?></title>
     <link rel="stylesheet" href="assets/css/variables.css" />
     <link rel="stylesheet" href="styling/home.css" />
   </head>
@@ -52,6 +72,57 @@ require_once __DIR__ . '/bootstrap.php';
       </symbol>
     </svg>
 
+    <?php if ($showInvoices): ?>
+      <main class="dashboard invoices-page">
+        <header class="invoice-heading">
+          <h1>Facturen</h1>
+          <p>Voorbeeldfacturen van je lidmaatschap en pechoproepen.</p>
+        </header>
+
+        <section class="membership invoice-overview" aria-labelledby="outstanding-title">
+          <header class="membership-header">
+            <h2 id="outstanding-title">Openstaand</h2>
+            <svg class="icon" aria-hidden="true"><use href="#icon-invoice"></use></svg>
+          </header>
+          <p class="invoice-total">€ 80,00</p>
+          <p class="vehicle-details">1 openstaande factuur</p>
+        </section>
+
+        <section class="calls" aria-labelledby="invoice-list-title">
+          <h2 id="invoice-list-title">Alle facturen</h2>
+          <ul class="calls-list">
+            <?php foreach ($invoiceExamples as $invoice): ?>
+              <li>
+                <details class="invoice-card">
+                  <summary class="invoice-summary">
+                    <span class="round-icon invoice-icon">
+                      <svg class="icon" aria-hidden="true"><use href="#icon-invoice"></use></svg>
+                    </span>
+                    <span class="invoice-description">
+                      <strong><?= htmlspecialchars($invoice['description']) ?></strong>
+                      <time datetime="<?= htmlspecialchars($invoice['date']) ?>"><?= htmlspecialchars($invoice['dateLabel']) ?></time>
+                    </span>
+                    <span class="invoice-payment">
+                      <strong><?= htmlspecialchars($invoice['amount']) ?></strong>
+                      <span class="status<?= $invoice['paid'] ? '' : ' status-open' ?>">
+                        <?= $invoice['paid'] ? 'Betaald' : 'Openstaand' ?>
+                      </span>
+                    </span>
+                    <svg class="icon invoice-chevron" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <dl class="invoice-detail">
+                    <dt>Factuurnummer</dt>
+                    <dd><?= htmlspecialchars($invoice['number']) ?></dd>
+                  </dl>
+                </details>
+              </li>
+            <?php endforeach; ?>
+          </ul>
+        </section>
+      </main>
+    <?php else: ?>
     <main class="dashboard">
       <header class="welcome">
         <div>
@@ -143,11 +214,12 @@ require_once __DIR__ . '/bootstrap.php';
         </ul>
       </section>
     </main>
+    <?php endif; ?>
 
     <nav class="bottom-nav" aria-label="Hoofdnavigatie">
       <ul class="nav-list">
         <li>
-          <a class="nav-item" href="index.php" aria-current="page">
+          <a class="nav-item" href="index.php"<?= $showInvoices ? '' : ' aria-current="page"' ?>>
             <span class="nav-icon"
               ><svg class="icon" aria-hidden="true">
                 <use href="#icon-home"></use></svg
@@ -165,13 +237,13 @@ require_once __DIR__ . '/bootstrap.php';
           </button>
         </li>
         <li>
-          <button class="nav-item" type="button" popovertarget="invoices">
+          <a class="nav-item" href="index.php?pagina=facturen"<?= $showInvoices ? ' aria-current="page"' : '' ?>>
             <span class="nav-icon"
               ><svg class="icon" aria-hidden="true">
                 <use href="#icon-invoice"></use></svg
             ></span>
             Facturen
-          </button>
+          </a>
         </li>
         <li>
           <button class="nav-item" type="button" popovertarget="profile">
@@ -247,24 +319,6 @@ require_once __DIR__ . '/bootstrap.php';
         </button>
       </form>
     </dialog>
-
-    <section
-      class="panel"
-      id="invoices"
-      popover
-      aria-labelledby="invoices-title"
-    >
-      <h2 id="invoices-title">Facturen</h2>
-      <p>Er zijn geen facturen beschikbaar in deze demo.</p>
-      <button
-        class="close-panel"
-        type="button"
-        popovertarget="invoices"
-        popovertargetaction="hide"
-      >
-        Sluiten
-      </button>
-    </section>
 
     <section class="panel" id="profile" popover aria-labelledby="profile-title">
       <h2 id="profile-title">Profiel</h2>
