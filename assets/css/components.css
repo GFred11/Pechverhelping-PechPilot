@@ -23,5 +23,66 @@
     background: var(--yellow-600);
 }
 
+.pechverhelper-bottom-nav {
+    position: fixed;
+    z-index: 10;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    width: 100%;
+    max-width: 430px;
+    min-height: 64px;
+    margin: 0 auto;
+    padding: var(--space-1) var(--space-2) max(var(--space-1), env(safe-area-inset-bottom));
+    border-top: 1px solid var(--gray-200);
+    background: var(--white);
+}
+
+.pechverhelper-bottom-nav__link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--gray-500);
+    font-size: 10px;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.pechverhelper-bottom-nav__icon {
+    display: flex;
+    width: 36px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+}
+
+.pechverhelper-bottom-nav__icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.pechverhelper-bottom-nav__euro {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.pechverhelper-bottom-nav__link--active {
+    color: var(--black);
+}
+
+.pechverhelper-bottom-nav__link--active .pechverhelper-bottom-nav__icon {
+    background: var(--yellow-500);
+    color: var(--black);
+}
+
 /* TODO: .btn--secondary, .btn--dark, .btn--ghost, .btn--m
-   TODO: .input, .badge (nieuw/onderweg/afgerond/geannuleerd/neutraal), .card, .bottom-nav, .sidebar */
+   TODO: .input, .badge (nieuw/onderweg/afgerond/geannuleerd/neutraal), .card, .sidebar */
