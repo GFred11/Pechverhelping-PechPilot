@@ -68,7 +68,7 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 
 ## Team
 
-| Naam | GitHub | Pakket |
+| Voornaam| GitHub | Pakket |
 |---|---|---|
 | Godfred | [@GFred11](https://github.com/GFred11) | A – Accounts & klantbeheer + projectleider |
 | Jasper | [@Jaspxr07](https://github.com/Jaspxr07) | B – Klant: pech melden |
