@@ -10,7 +10,7 @@ CREATE TABLE `assistance_call` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fk_subscription_vehicle_id` int(11) DEFAULT NULL,
   `fk_employee_id` int(11) DEFAULT NULL,
-  `status` enum('accepted','solved','cancelled','open') DEFAULT 'open',
+  `status` enum('requested','assigned','en_route','on_site','completed','cancelled','accepted','solved','open') DEFAULT 'requested',
   `requested_at` datetime DEFAULT NULL,
   `accepted_at` datetime DEFAULT NULL,
   `completed_at` datetime DEFAULT NULL,
