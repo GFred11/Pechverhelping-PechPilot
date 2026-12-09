@@ -56,7 +56,7 @@ git config --global user.email "jouw-github-mail@example.com"
 
 1. VS Code → `Ctrl+Shift+P` → **Git: Clone** → plak de repo-URL → kies de `htdocs`-map (bv. `C:\xampp\htdocs`).
 2. Kopieer `includes/config.example.php` → `includes/config.php` en vul je gegevens in.
-3. Importeer `database/schema.sql` + `seed.sql` in phpMyAdmin.
+3. Importeer `database/schema.sql` + `seed.sql` in phpMyAdmin. `schema.sql` verwijdert geen bestaande tabellen; importeer `seed.sql` slechts één keer in een lege database.
 4. Surf naar `http://localhost/pechverhelping/`. Zie je de gele knop? Dan werkt je setup.
 
 ---

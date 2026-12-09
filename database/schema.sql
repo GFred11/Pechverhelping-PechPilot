@@ -5,8 +5,7 @@ USE `pechverhelping`;
 SET FOREIGN_KEY_CHECKS=0;
 
 -- Tabel assistance_call
-DROP TABLE IF EXISTS `assistance_call`;
-CREATE TABLE `assistance_call` (
+CREATE TABLE IF NOT EXISTS `assistance_call` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fk_subscription_vehicle_id` int(11) DEFAULT NULL,
   `fk_employee_id` int(11) DEFAULT NULL,
@@ -28,13 +27,11 @@ CREATE TABLE `assistance_call` (
   KEY `fk_subscription_vehicle_id` (`fk_subscription_vehicle_id`),
   KEY `fk_employee_id` (`fk_employee_id`),
   CONSTRAINT `assistance_call_ibfk_1` FOREIGN KEY (`fk_subscription_vehicle_id`) REFERENCES `subscription_vehicle` (`id`),
-  CONSTRAINT `assistance_call_ibfk_2` FOREIGN KEY (`fk_subscription_vehicle_id`) REFERENCES `subscription_vehicle` (`id`),
   CONSTRAINT `assistance_call_ibfk_3` FOREIGN KEY (`fk_employee_id`) REFERENCES `employee` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel categories
-DROP TABLE IF EXISTS `categories`;
-CREATE TABLE `categories` (
+CREATE TABLE IF NOT EXISTS `categories` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(100) NOT NULL,
   PRIMARY KEY (`id`),
@@ -42,8 +39,7 @@ CREATE TABLE `categories` (
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel customer
-DROP TABLE IF EXISTS `customer`;
-CREATE TABLE `customer` (
+CREATE TABLE IF NOT EXISTS `customer` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fk_user_id` int(11) DEFAULT NULL,
   `customer_no` varchar(255) DEFAULT NULL,
@@ -57,8 +53,7 @@ CREATE TABLE `customer` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel employee
-DROP TABLE IF EXISTS `employee`;
-CREATE TABLE `employee` (
+CREATE TABLE IF NOT EXISTS `employee` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fk_user_id` int(11) DEFAULT NULL,
   `employee_no` varchar(255) DEFAULT NULL,
@@ -69,8 +64,7 @@ CREATE TABLE `employee` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel employee_payout
-DROP TABLE IF EXISTS `employee_payout`;
-CREATE TABLE `employee_payout` (
+CREATE TABLE IF NOT EXISTS `employee_payout` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fk_assistance_call_id` int(11) DEFAULT NULL,
   `fk_employee_id` int(11) DEFAULT NULL,
@@ -84,8 +78,7 @@ CREATE TABLE `employee_payout` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel invoice
-DROP TABLE IF EXISTS `invoice`;
-CREATE TABLE `invoice` (
+CREATE TABLE IF NOT EXISTS `invoice` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `invoice_no` varchar(255) DEFAULT NULL,
   `fk_customer_id` int(11) DEFAULT NULL,
@@ -101,8 +94,7 @@ CREATE TABLE `invoice` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel invoice_line
-DROP TABLE IF EXISTS `invoice_line`;
-CREATE TABLE `invoice_line` (
+CREATE TABLE IF NOT EXISTS `invoice_line` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fk_subscription_id` int(11) DEFAULT NULL,
   `fk_invoice_id` int(11) DEFAULT NULL,
@@ -122,8 +114,7 @@ CREATE TABLE `invoice_line` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel payment
-DROP TABLE IF EXISTS `payment`;
-CREATE TABLE `payment` (
+CREATE TABLE IF NOT EXISTS `payment` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fk_invoice_id` int(11) DEFAULT NULL,
   `paid_at` datetime DEFAULT NULL,
@@ -136,8 +127,7 @@ CREATE TABLE `payment` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel products
-DROP TABLE IF EXISTS `products`;
-CREATE TABLE `products` (
+CREATE TABLE IF NOT EXISTS `products` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `category_id` int(10) unsigned NOT NULL,
   `name` varchar(150) NOT NULL,
@@ -151,8 +141,7 @@ CREATE TABLE `products` (
 ) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel subscription
-DROP TABLE IF EXISTS `subscription`;
-CREATE TABLE `subscription` (
+CREATE TABLE IF NOT EXISTS `subscription` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fk_customer_id` int(11) DEFAULT NULL,
   `status` enum('pending','active','expired','cancelled','inactive') DEFAULT 'inactive',
@@ -168,8 +157,7 @@ CREATE TABLE `subscription` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel subscription_vehicle
-DROP TABLE IF EXISTS `subscription_vehicle`;
-CREATE TABLE `subscription_vehicle` (
+CREATE TABLE IF NOT EXISTS `subscription_vehicle` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fk_vehicle_id` int(11) DEFAULT NULL,
   `fk_subscription_id` int(11) DEFAULT NULL,
@@ -179,13 +167,11 @@ CREATE TABLE `subscription_vehicle` (
   KEY `fk_vehicle_id` (`fk_vehicle_id`),
   KEY `fk_subscription_id` (`fk_subscription_id`),
   CONSTRAINT `subscription_vehicle_ibfk_1` FOREIGN KEY (`fk_vehicle_id`) REFERENCES `vehicle` (`id`),
-  CONSTRAINT `subscription_vehicle_ibfk_2` FOREIGN KEY (`fk_subscription_id`) REFERENCES `subscription` (`id`),
-  CONSTRAINT `subscription_vehicle_ibfk_3` FOREIGN KEY (`fk_subscription_id`) REFERENCES `subscription` (`id`)
+  CONSTRAINT `subscription_vehicle_ibfk_2` FOREIGN KEY (`fk_subscription_id`) REFERENCES `subscription` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel users
-DROP TABLE IF EXISTS `users`;
-CREATE TABLE `users` (
+CREATE TABLE IF NOT EXISTS `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `email` varchar(255) NOT NULL,
   `password_hash` varchar(255) DEFAULT NULL,
@@ -200,8 +186,7 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Tabel vehicle
-DROP TABLE IF EXISTS `vehicle`;
-CREATE TABLE `vehicle` (
+CREATE TABLE IF NOT EXISTS `vehicle` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `fk_customer_id` int(11) DEFAULT NULL,
   `licence_plate` varchar(255) DEFAULT NULL,
@@ -212,8 +197,10 @@ CREATE TABLE `vehicle` (
   `vehicle_type` enum('sedan','hatchback','SUV','coupe','estate car','MPV','motorcycle','quad','none') DEFAULT 'none',
   PRIMARY KEY (`id`),
   KEY `fk_customer_id` (`fk_customer_id`),
-  CONSTRAINT `vehicle_ibfk_1` FOREIGN KEY (`fk_customer_id`) REFERENCES `customer` (`id`),
-  CONSTRAINT `vehicle_ibfk_2` FOREIGN KEY (`fk_customer_id`) REFERENCES `customer` (`id`)
+  CONSTRAINT `vehicle_ibfk_1` FOREIGN KEY (`fk_customer_id`) REFERENCES `customer` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 SET FOREIGN_KEY_CHECKS=1;
+
+ALTER TABLE `assistance_call`
+  MODIFY `status` enum('requested','assigned','en_route','on_site','completed','cancelled','accepted','solved','open') DEFAULT 'requested';
