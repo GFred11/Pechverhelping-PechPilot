@@ -70,7 +70,7 @@ require_once __DIR__ . '/bootstrap.php';
         </button>
       </header>
 
-      <button class="help-card" type="button" popovertarget="report">
+      <button class="help-card" type="button" commandfor="report" command="show-modal">
         <span>
           <span class="help-title">Pech? Vraag nu hulp</span>
           <span class="help-description"
@@ -156,7 +156,7 @@ require_once __DIR__ . '/bootstrap.php';
           </a>
         </li>
         <li>
-          <button class="nav-item" type="button" popovertarget="report">
+          <button class="nav-item" type="button" commandfor="report" command="show-modal">
             <span class="nav-icon"
               ><svg class="icon" aria-hidden="true">
                 <use href="#icon-warning"></use></svg
@@ -203,18 +203,50 @@ require_once __DIR__ . '/bootstrap.php';
       </button>
     </section>
 
-    <section class="panel" id="report" popover aria-labelledby="report-title">
+    <dialog class="panel report-panel" id="report" aria-labelledby="report-title">
+      <header class="report-header">
+        <span class="round-icon report-icon" aria-hidden="true">
+          <svg class="icon"><use href="#icon-warning"></use></svg>
+        </span>
+        <button class="round-icon report-close" type="button"
+                commandfor="report" command="close" aria-label="Formulier sluiten">
+          <svg class="icon" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </header>
+
       <h2 id="report-title">Pech melden</h2>
-      <p>Pech melden is nog niet beschikbaar in deze demo.</p>
-      <button
-        class="close-panel"
-        type="button"
-        popovertarget="report"
-        popovertargetaction="hide"
-      >
-        Sluiten
-      </button>
-    </section>
+      <p>Vertel ons wat er aan de hand is en waar je staat.</p>
+
+      <form class="report-form" method="dialog" aria-describedby="report-demo">
+        <div class="report-vehicle">
+          <span>Voertuig</span>
+          <strong>Volkswagen Golf</strong>
+          <span>1-ABC-234</span>
+        </div>
+
+        <label for="report-type">Wat is er aan de hand?</label>
+        <select id="report-type" required>
+          <option value="" selected disabled>Kies het soort pech</option>
+          <option>Lekke band</option>
+          <option>Accu leeg</option>
+          <option>Brandstof op</option>
+          <option>Motorprobleem</option>
+          <option>Andere pech</option>
+        </select>
+
+        <label for="report-location">Waar sta je?</label>
+        <input id="report-location" type="text" placeholder="Bijv. E17, afrit Kortrijk" required>
+
+        <label for="report-notes">Extra info <span>(optioneel)</span></label>
+        <textarea id="report-notes" rows="3" placeholder="Bijv. Ik sta op de pechstrook."></textarea>
+
+        <p id="report-demo">Dit is een demo. Er wordt geen pechmelding verstuurd.</p>
+        <button class="report-submit" type="submit">
+          Vraag hulp
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+        </button>
+      </form>
+    </dialog>
 
     <section
       class="panel"
