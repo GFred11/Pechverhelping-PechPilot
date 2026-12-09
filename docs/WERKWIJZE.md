@@ -61,60 +61,69 @@ git config --global user.email "jouw-github-mail@example.com"
 
 ---
 
-## 4. De workflow (de AI-workflow uit de les)
+## 4. De workflow van de leerkracht (issue → branch → pull request)
+
+Iedereen werkt **minstens 3, liefst 5 issues** volledig via deze workflow uit. De volledige uitleg van de leerkracht: https://claude.ai/artifact/QSuPHjZCkgc7GigccTq1FU
 
 ```
-issue (assigned aan 1 persoon) → branch → commits → push → pull request (closes #nr) → review → merge → Done
+issue (template) → branch naam/issueN → commits "Refs #N" → laatste commit "Fixes #N" + reflectie → pull request → merge → Done
 ```
 
-### a. Issue nemen
-Open je issue, controleer dat **jij** de assignee bent en sleep het op het bord naar **In progress**.
-Mag je AI gebruiken? Ja, maar de specificatie staat in het issue en het werk gebeurt op een branch.
+### a. Issue aanmaken met het template (vóór je codeert)
+**Issues → New issue → 🧩 Nieuwe taak / feature.** Vul **alles zelf** in, in je eigen woorden:
+- 🎯 wat je wil bereiken
+- 🧠 welke OOP-concepten erbij komen kijken
+- 📂 welke bestanden je maakt of aanpast
+- ✅ wanneer het klaar is (checklist)
+- 🤖 je eerste prompt voor de AI
+- ❓ wat je nog niet weet
 
-### b. Eerst de nieuwste main ophalen
+Assign jezelf, het issue komt automatisch op het bord. Zet het op **In progress**.
+
+> **De 45 issues uit de planning** (met labels `pakket A/B/C/D`) zijn de backlog: ze tonen wat er gebouwd moet worden. Begin je aan zo'n taak? Maak dan een **nieuw issue met het template**, zet in je doel "Vervangt #X", en sluit #X met de opmerking "Vervangen door #Y". Zo is elk uitgewerkt issue jouw eigen plan.
+
+### b. Branch maken
 ```bash
-git checkout main
+git switch main
 git pull
+git switch -c naam/issueN        # bv. godfred/issue52
 ```
 
-### c. Branch per issue
-Naam = `type/nummer-korte-naam`:
-```bash
-git checkout -b feat/24-pech-melden-opslaan
-```
-
-### d. Committen met conventional commits (verplicht vanaf dag 1)
-Vorm: **`type(scope): wat je deed`**, kort, kleine letters, in het Engels of Nederlands (kies samen 1 taal).
-
-| type | wanneer | voorbeeld |
-|---|---|---|
-| `feat` | nieuwe functie | `feat(klant): pech melden opslaan als AssistanceCall` |
-| `fix` | bug opgelost | `fix(login): inactieve klant kan niet meer inloggen` |
-| `style` | enkel CSS/opmaak | `style: knoppen volgens design system` |
-| `refactor` | code herschikt, zelfde werking | `refactor(user): query verplaatst naar User-klasse` |
-| `docs` | README, uitleg | `docs: testaccounts in README` |
-| `chore` | setup, config | `chore: autoload in bootstrap` |
-| `test` | testen | `test: videoscenario op live URL` |
-
-Scopes die we gebruiken: `klant`, `depanneur`, `admin`, `db`, `oop`, `ajax`, `css`.
-
+### c. Werken met de AI (in kleine stappen)
+- Start je prompt **altijd met het issuenummer**: "Werk aan issue #52. …" (de AI volgt `AGENTS.md`)
+- Laat de AI uitleggen wat hij verandert en waarom. Lees mee en test zelf in de browser.
+- Commit vaak. **Elke commit bevat `Refs #N`:**
 ```bash
 git add .
-git commit -m "feat(klant): formulier pech melden"
+git commit -m "feat(klant): formulier pech melden" -m "Refs #52"
 ```
 
-Commit **vaak** (elke stap die werkt), niet 1 grote commit op het einde.
+### d. Afsluiten met reflectie
+Is het af? Zeg tegen de AI dat je het issue wil sluiten. De AI stelt je **4 vragen, één per keer**, en schrijft je **eigen** antwoorden in de laatste commit:
+```
+feat(klant): pech melden opslaan als AssistanceCall
 
-### e. Pushen en pull request
+Fixes #52
+
+Geleerd: ...
+AI hielp: ...
+Bijgestuurd: ...
+Volgende keer: ...
+```
+Zonder AI kan het ook: `git commit` (zonder `-m`) opent een editor waarin je dit bericht typt.
+
+### e. Pull request en merge
 ```bash
-git push -u origin feat/24-pech-melden-opslaan
+git push -u origin naam/issueN
 ```
-Op GitHub: **Compare & pull request**. Titel = conventional commit. In de beschrijving: **`Closes #24`**, dan schuift het issue na de merge automatisch naar **Done**. Kies een reviewer.
+GitHub → **Compare & pull request** → beschrijving invullen met **`Fixes #N`** → teamlid als **Reviewer** → na goedkeuring **Merge**. Het issue sluit en de kaart schuift naar **Done**.
 
-### f. Review en merge
-De reviewer test lokaal (`git fetch` → `git checkout feat/24-…`), keurt goed en klikt **Squash and merge** (de titel blijft dan een nette conventional commit). Daarna **Delete branch**.
-
----
+### f. Opruimen
+```bash
+git switch main
+git pull
+git branch -D naam/issueN
+```
 
 ## 5. Code-afspraken (red flags van de docent vermijden)
 
@@ -245,9 +254,9 @@ _Vult wie het issue "Hosting kiezen" doet in: hoe upload je (FTP / Git), waar st
 
 ## 8. Afspraken
 
-1. **1 issue = 1 assignee = 1 branch = 1 pull request.**
+1. **Geen code zonder issue** (met het template). 1 issue = 1 assignee = 1 branch = 1 pull request.
 2. **Nooit** rechtstreeks op `main`.
-3. **Conventional commits**, elke keer.
+3. **Conventional commits** + `Refs #N`, elke keer. Laatste commit: `Fixes #N` + reflectie.
 4. `git pull` op main vóór je een nieuwe branch maakt.
 5. Bord **altijd up-to-date**: sleep je kaart zelf mee.
 6. Geen wachtwoorden pushen (`config.php` staat in `.gitignore`).

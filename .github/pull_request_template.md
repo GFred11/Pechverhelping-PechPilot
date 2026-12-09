@@ -1,17 +1,17 @@
-<!-- Titel van je PR = conventional commit, bv. "feat(klant): pech melden formulier" -->
+<!-- Titel = zelfde stijl als je commit, bv. "feat: formulier pech melden" -->
 
-## Wat heb ik gedaan?
+## Wat
+<!-- Wat heb je gebouwd of aangepast? -->
 
-Closes #<!-- nummer van het issue → staat na de merge automatisch op Done -->
+## Getest
+<!-- Hoe heb je getest? bv. "login.php geopend, ingelogd als admin@admin.com, doorgestuurd naar admin/" -->
 
-## Hoe test je dit?
-1.
-2.
+Fixes #<!-- issuenummer: het issue sluit automatisch na de merge -->
 
 ## Checklist
+- [ ] De laatste commit bevat `Fixes #nummer` + mijn reflectie (Geleerd / AI hielp / Bijgestuurd / Volgende keer)
 - [ ] Geen SQL in pagina's: alle queries zitten in een klasse in `classes/`
 - [ ] Prepared statements met `:placeholders` (geen SQL-injectie)
 - [ ] Alle output van gebruikers via `htmlspecialchars()` (geen XSS)
-- [ ] Ziet eruit zoals in Figma (kleuren via `var(--…)`)
-- [ ] Getest: geen PHP-warnings of -fouten
+- [ ] Getest in de browser: geen PHP-warnings of -fouten
 - [ ] Geen `config.php` of wachtwoorden meegestuurd
