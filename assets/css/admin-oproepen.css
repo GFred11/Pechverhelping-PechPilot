@@ -1,0 +1,86 @@
+/* Adminpagina "Inkomende oproepen" */
+
+.calls-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-6);
+}
+
+.calls-page__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.calls-page__count {
+    margin: 0;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--yellow-100);
+    font-weight: 700;
+}
+
+.calls-page__error {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-s);
+    background: var(--red-100);
+}
+
+.calls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.call {
+    padding: var(--space-5);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-l);
+    background: var(--white);
+}
+
+.call--new {
+    border-color: var(--yellow-500);
+    box-shadow: var(--shadow-card);
+}
+
+.call__badges {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.call__badge {
+    margin-bottom: var(--space-2);
+    padding: 2px var(--space-3);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-caption);
+    font-weight: 700;
+}
+
+.call__badge--new {
+    background: var(--yellow-500);
+}
+
+.call__badge--fee {
+    background: var(--red-100);
+}
+
+.call__customer {
+    font-size: var(--fs-h3);
+}
+
+.call p {
+    margin: var(--space-2) 0 0;
+    font-size: var(--fs-body-m);
+}
+
+.call__waiting {
+    color: var(--gray-500);
+    font-weight: 700;
+}
