@@ -1,6 +1,7 @@
 // Haalt elke 5 seconden de open oproepen op en toont ze zonder de pagina te herladen.
 
 const REFRESH_MS = 5000;
+const PAYOUT = '€100,00'; // vaste uitbetaling per oproep (bedrijfsregel)
 
 const list = document.querySelector('#call-list');
 const counter = document.querySelector('#call-count');
@@ -10,11 +11,28 @@ let knownIds = null; // null = nog niets geladen
 const newIds = new Set();
 
 // textContent in plaats van innerHTML: tekst van klanten wordt nooit als HTML uitgevoerd (XSS).
-function createElement(tag, className, text) {
+function createElement(tag, className, ...children) {
     const element = document.createElement(tag);
     element.className = className;
-    element.textContent = text;
+    element.append(...children); // append voegt strings als gewone tekst toe
     return element;
+}
+
+// MySQL geeft "2026-12-22 14:21:00".
+function parseDate(value) {
+    return value ? new Date(value.replace(' ', 'T')) : null;
+}
+
+function formatRequested(date) {
+    if (!date) return '—';
+
+    const time = date.toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    if (date.toDateString() === new Date().toDateString()) return time;
+    if (date.toDateString() === yesterday.toDateString()) return `Gisteren ${time}`;
+    return `${date.toLocaleDateString('nl-BE', { day: '2-digit', month: '2-digit' })} ${time}`;
 }
 
 function formatWaiting(minutes) {
@@ -24,47 +42,74 @@ function formatWaiting(minutes) {
     return `Wacht ${Math.floor(minutes / 1440)} d`;
 }
 
-function createCard(call) {
-    const card = createElement('li', 'call', '');
-    const badges = createElement('div', 'call__badges', '');
+function initials(name) {
+    const parts = name.split(' ').filter(Boolean);
+    if (parts.length === 0) return '?';
+    const last = parts.length > 1 ? parts[parts.length - 1][0] : '';
+    return (parts[0][0] + last).toUpperCase();
+}
 
-    if (newIds.has(call.id)) {
-        card.classList.add('call--new');
-        badges.append(createElement('span', 'call__badge call__badge--new', 'Nieuw'));
-    }
+function createRow(call) {
+    const requested = parseDate(call.requestedAt);
+    const year = (requested || new Date()).getFullYear();
+    const vehicle = [call.vehicle, call.licencePlate].filter(Boolean).join(' · ');
+
+    const details = createElement('div', 'customer__text',
+        createElement('strong', 'customer__name', call.customerName || 'Onbekende klant'),
+        createElement('span', 'customer__meta', call.problem || 'Geen omschrijving'),
+        createElement('span', 'customer__meta', [vehicle, call.phone].filter(Boolean).join(' · ')),
+    );
+
+    const status = createElement('td', 'calls__status',
+        createElement('span', 'badge badge--waiting', 'Wacht'),
+    );
+
+    const isNew = newIds.has(call.id);
+    if (isNew) status.append(createElement('span', 'badge badge--new', 'Nieuw'));
 
     // Vanaf de 4e oproep in een jaar betaalt de klant €80.
     if (call.extraFeeInclVat > 0 || call.callNoInYear >= 4) {
-        badges.append(createElement('span', 'call__badge call__badge--fee', '€80 extra'));
+        status.append(createElement('span', 'badge badge--fee', '€80 extra'));
     }
 
-    const vehicle = [call.vehicle, call.licencePlate].filter(Boolean).join(' · ');
-    const customer = [call.customerName, call.phone].filter(Boolean).join(' · ');
-
-    card.append(
-        badges,
-        createElement('h2', 'call__customer', customer || 'Onbekende klant'),
-        createElement('p', 'call__vehicle', vehicle || 'Onbekend voertuig'),
-        createElement('p', 'call__address', call.address || 'Geen locatie'),
-        createElement('p', 'call__problem', call.problem || 'Geen omschrijving'),
-        createElement('p', 'call__waiting', formatWaiting(call.waitingMinutes)),
+    return createElement('tr', isNew ? 'calls__row calls__row--new' : 'calls__row',
+        createElement('td', 'calls__customer',
+            createElement('div', 'customer',
+                createElement('span', 'customer__avatar', initials(call.customerName)),
+                details,
+            ),
+        ),
+        createElement('td', 'calls__number', `#${year}-${String(call.id).padStart(4, '0')}`),
+        createElement('td', 'calls__location', call.address || 'Geen locatie'),
+        status,
+        createElement('td', 'calls__requested',
+            createElement('span', '', formatRequested(requested)),
+            createElement('span', 'customer__meta', formatWaiting(call.waitingMinutes)),
+        ),
+        createElement('td', 'calls__helper', '—'),
+        createElement('td', 'calls__payout', PAYOUT),
     );
-
-    return card;
 }
 
-function render(calls) {
+// Alleen aanpassen bij een wijziging, anders leest een schermlezer het elke keer voor.
+function setText(element, text) {
+    if (element.textContent !== text) element.textContent = text;
+}
+
+function render(calls, stats) {
     // Bij de eerste keer laden is niets "nieuw".
     if (knownIds !== null) {
         calls.filter((call) => !knownIds.has(call.id)).forEach((call) => newIds.add(call.id));
     }
     knownIds = new Set(calls.map((call) => call.id));
 
-    list.replaceChildren(...calls.map(createCard));
+    list.replaceChildren(...calls.map(createRow));
 
-    const text = calls.length === 1 ? '1 open oproep' : `${calls.length} open oproepen`;
-    // Alleen aanpassen bij een wijziging, anders leest een schermlezer het elke keer voor.
-    if (counter.textContent !== text) counter.textContent = text;
+    setText(document.querySelector('#stat-active'), String(stats.active));
+    setText(document.querySelector('#stat-today'), String(stats.today));
+    setText(document.querySelector('#stat-completed'), `waarvan ${stats.completedToday} afgerond`);
+    setText(document.querySelector('#stat-waiting'), String(calls.length));
+    setText(counter, calls.length === 1 ? '1 open oproep' : `${calls.length} open oproepen`);
 }
 
 async function loadCalls() {
@@ -73,7 +118,7 @@ async function loadCalls() {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const data = await response.json();
-        render(data.calls);
+        render(data.calls, data.stats);
         errorMessage.hidden = true;
     } catch (error) {
         console.error(error);

@@ -1,86 +1,275 @@
-/* Adminpagina "Inkomende oproepen" */
+/* Adminpagina "Oproepen" – Figma: A4 · Oproepen (desktop en mobiel) */
 
 .calls-page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: var(--space-8) var(--space-6);
-}
-
-.calls-page__header {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    margin-bottom: var(--space-6);
+    max-width: 1440px;
+    flex-direction: column;
+    gap: var(--space-6);
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-10);
 }
 
-.calls-page__count {
-    margin: 0;
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-pill);
-    background: var(--yellow-100);
-    font-weight: 700;
+.calls-page__subtitle {
+    margin: var(--space-1) 0 0;
+    color: var(--gray-500);
+    font-size: var(--fs-body-m);
 }
 
 .calls-page__error {
+    margin: 0;
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-s);
     background: var(--red-100);
 }
 
-.calls-grid {
+/* Statistiekkaarten */
+.stats {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--space-4);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.call {
-    padding: var(--space-5);
-    border: 2px solid var(--gray-200);
-    border-radius: var(--radius-l);
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 18px var(--space-5);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
     background: var(--white);
 }
 
-.call--new {
-    border-color: var(--yellow-500);
-    box-shadow: var(--shadow-card);
+.stat__label,
+.stat__note {
+    color: var(--gray-500);
+    font-size: var(--fs-caption);
+    font-weight: 500;
 }
 
-.call__badges {
+.stat__value {
+    font-size: var(--fs-h2);
+    line-height: 28px;
+}
+
+/* Tabel */
+.calls-card {
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    background: var(--white);
+}
+
+.calls {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-body-m);
+    text-align: left;
+}
+
+.calls th {
+    padding: var(--space-3);
+    background: var(--gray-50);
+    color: var(--gray-500);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.calls td {
+    height: 64px;
+    padding: var(--space-2) var(--space-3);
+    border-top: 1px solid var(--gray-200);
+}
+
+.calls th:first-child,
+.calls td:first-child {
+    padding-left: var(--space-6);
+}
+
+/* Nieuwe oproep: gele rand links */
+.calls__row--new {
+    background: var(--yellow-100);
+    box-shadow: inset 4px 0 0 var(--yellow-500);
+}
+
+.customer {
     display: flex;
-    gap: var(--space-2);
+    align-items: center;
+    gap: 10px;
 }
 
-.call__badge {
-    margin-bottom: var(--space-2);
-    padding: 2px var(--space-3);
+.customer__avatar {
+    display: grid;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--yellow-100);
+    font-size: var(--fs-caption);
+    font-weight: 500;
+}
+
+.calls__row--new .customer__avatar {
+    background: var(--white);
+}
+
+.customer__text {
+    display: flex;
+    flex-direction: column;
+}
+
+.customer__meta {
+    display: block;
+    color: var(--gray-500);
+    font-size: var(--fs-caption);
+    font-weight: 500;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 2px var(--space-1) 2px 0;
+    padding: 5px var(--space-3) 5px 10px;
     border-radius: var(--radius-pill);
     font-size: var(--fs-caption);
-    font-weight: 700;
+    font-weight: 500;
+    white-space: nowrap;
 }
 
-.call__badge--new {
+.badge--waiting {
+    background: var(--yellow-100);
+}
+
+.badge--waiting::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--yellow-600);
+    content: "";
+}
+
+.calls__row--new .badge--waiting {
+    background: var(--white);
+}
+
+.badge--new {
     background: var(--yellow-500);
 }
 
-.call__badge--fee {
+.badge--fee {
     background: var(--red-100);
 }
 
-.call__customer {
-    font-size: var(--fs-h3);
-}
-
-.call p {
-    margin: var(--space-2) 0 0;
-    font-size: var(--fs-body-m);
-}
-
-.call__waiting {
+.calls-card__footer {
+    margin: 0;
+    padding: 14px var(--space-6);
+    border-top: 1px solid var(--gray-200);
     color: var(--gray-500);
-    font-weight: 700;
+    font-size: var(--fs-caption);
+    font-weight: 500;
+}
+
+/* Smalle schermen: elke rij wordt een kaart, zoals in het mobiele ontwerp */
+@media (max-width: 1023px) {
+    .calls-page {
+        padding: var(--space-6);
+    }
+
+    .stats {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: var(--space-3);
+    }
+
+    .calls-card {
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .calls,
+    .calls tbody {
+        display: block;
+    }
+
+    .calls thead {
+        display: none;
+    }
+
+    .calls__row {
+        display: grid;
+        grid-template-areas:
+            "number status"
+            "customer customer"
+            "location location"
+            "helper requested";
+        grid-template-columns: 1fr auto;
+        gap: var(--space-2);
+        margin-bottom: var(--space-3);
+        padding: var(--space-4);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-l);
+        background: var(--white);
+    }
+
+    .calls__row--new {
+        background: var(--yellow-100);
+    }
+
+    .calls td,
+    .calls td:first-child {
+        height: auto;
+        padding: 0;
+        border: 0;
+    }
+
+    .calls__number {
+        grid-area: number;
+        color: var(--gray-500);
+    }
+
+    .calls__status {
+        grid-area: status;
+        text-align: right;
+    }
+
+    .calls__customer {
+        grid-area: customer;
+    }
+
+    .customer__avatar {
+        display: none;
+    }
+
+    .calls__location {
+        grid-area: location;
+    }
+
+    .calls__helper {
+        grid-area: helper;
+        align-self: end;
+        color: var(--gray-500);
+        font-size: var(--fs-caption);
+    }
+
+    .calls__helper::before {
+        content: "Pechverhelper: ";
+    }
+
+    .calls__requested {
+        grid-area: requested;
+        text-align: right;
+    }
+
+    .calls td.calls__payout {
+        display: none;
+    }
+
+    .calls-card__footer {
+        border: 0;
+    }
 }
