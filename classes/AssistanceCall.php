@@ -313,7 +313,7 @@ class AssistanceCall
         // LEFT JOIN: een oproep blijft zichtbaar, ook als klant of voertuig ontbreekt.
         $statement = Db::getConnection()->prepare(
             'SELECT ac.id, ac.breakdown_address, ac.problem_description,
-                ac.call_no_in_year, ac.extra_fee_incl_vat,
+                ac.call_no_in_year, ac.extra_fee_incl_vat, ac.requested_at,
                 TIMESTAMPDIFF(MINUTE, ac.requested_at, NOW()) AS waiting_minutes,
                 u.first_name, u.last_name, u.phone,
                 v.brand, v.model, v.licence_plate
@@ -334,6 +334,7 @@ class AssistanceCall
         while ($row = $statement->fetch()) {
             $calls[] = [
                 'id' => (int) $row['id'],
+                'requestedAt' => $row['requested_at'],
                 'customerName' => trim($row['first_name'] . ' ' . $row['last_name']),
                 'phone' => $row['phone'],
                 'vehicle' => trim($row['brand'] . ' ' . $row['model']),
@@ -349,6 +350,30 @@ class AssistanceCall
         }
 
         return $calls;
+    }
+
+    /**
+     * Cijfers voor de kaarten boven de lijst met oproepen.
+     *
+     * @return array{active: int, today: int, completedToday: int}
+     */
+    public static function dispatchStats(): array
+    {
+        // Actief = nog niet afgerond of geannuleerd (met de oude statusnamen erbij).
+        $row = Db::getConnection()->query(
+            "SELECT
+                SUM(status IN ('requested', 'open', 'assigned', 'accepted', 'en_route', 'on_site')) AS active,
+                SUM(DATE(requested_at) = CURDATE()) AS today,
+                SUM(DATE(requested_at) = CURDATE() AND status IN ('completed', 'solved')) AS completed_today
+            FROM assistance_call"
+        )->fetch();
+
+        // SUM geeft NULL bij een lege tabel; (int) maakt daar 0 van.
+        return [
+            'active' => (int) $row['active'],
+            'today' => (int) $row['today'],
+            'completedToday' => (int) $row['completed_today'],
+        ];
     }
 
     private static function fromRow(array $row): self

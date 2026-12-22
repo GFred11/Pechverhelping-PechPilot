@@ -10,7 +10,10 @@ header('Cache-Control: no-store');
 
 try {
     echo json_encode(
-        ['calls' => AssistanceCall::findOpenWithDetails()],
+        [
+            'calls' => AssistanceCall::findOpenWithDetails(),
+            'stats' => AssistanceCall::dispatchStats(),
+        ],
         JSON_THROW_ON_ERROR
     );
 } catch (Throwable $error) {
