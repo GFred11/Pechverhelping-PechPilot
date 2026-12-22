@@ -19,19 +19,34 @@ require __DIR__ . '/../includes/header.php';
 
     <ul class="stats">
         <li class="stat">
-            <span class="stat__label">Actieve oproepen</span>
-            <strong class="stat__value" id="stat-active">–</strong>
-            <span class="stat__note">live nu</span>
+            <span class="stat__icon stat__icon--yellow">
+                <img src="../assets/img/icon-users.svg" alt="" width="20" height="20">
+            </span>
+            <div class="stat__text">
+                <span class="stat__label">Actieve oproepen</span>
+                <strong class="stat__value" id="stat-active">–</strong>
+                <span class="stat__note">live nu</span>
+            </div>
         </li>
         <li class="stat">
-            <span class="stat__label">Vandaag</span>
-            <strong class="stat__value" id="stat-today">–</strong>
-            <span class="stat__note" id="stat-completed">&nbsp;</span>
+            <span class="stat__icon stat__icon--red">
+                <img src="../assets/img/icon-alert.svg" alt="" width="20" height="20">
+            </span>
+            <div class="stat__text">
+                <span class="stat__label">Vandaag</span>
+                <strong class="stat__value" id="stat-today">–</strong>
+                <span class="stat__note" id="stat-completed">&nbsp;</span>
+            </div>
         </li>
         <li class="stat">
-            <span class="stat__label">Wacht op pechverhelper</span>
-            <strong class="stat__value" id="stat-waiting">–</strong>
-            <span class="stat__note">nog niet toegewezen</span>
+            <span class="stat__icon stat__icon--blue">
+                <img src="../assets/img/icon-euro.svg" alt="" width="20" height="20">
+            </span>
+            <div class="stat__text">
+                <span class="stat__label">Wacht op pechverhelper</span>
+                <strong class="stat__value" id="stat-waiting">–</strong>
+                <span class="stat__note">nog niet toegewezen</span>
+            </div>
         </li>
     </ul>
 

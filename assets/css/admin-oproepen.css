@@ -34,12 +34,39 @@
 
 .stat {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    align-items: center;
+    gap: 14px;
     padding: 18px var(--space-5);
     border: 1px solid var(--gray-200);
     border-radius: var(--radius-xl);
     background: var(--white);
+}
+
+.stat__icon {
+    display: grid;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.stat__icon--yellow {
+    background: var(--yellow-100);
+}
+
+.stat__icon--red {
+    background: var(--red-100);
+}
+
+.stat__icon--blue {
+    background: var(--blue-100);
+}
+
+.stat__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
 
 .stat__label,
@@ -183,6 +210,11 @@
     .stats {
         grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
         gap: var(--space-3);
+    }
+
+    /* Mobiel ontwerp: kaarten zonder icoon */
+    .stat__icon {
+        display: none;
     }
 
     .calls-card {
