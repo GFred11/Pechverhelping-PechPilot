@@ -133,14 +133,15 @@ function errorAttributes(array $errors, string $field): string
 }
 
 $pageTitle = 'PechPilot – Klant toevoegen';
+$activeMenu = 'klanten';
 require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../includes/nav-admin.php';
 ?>
 <link rel="stylesheet" href="../assets/css/admin-klant-toevoegen.css">
 
-<main class="add-customer">
+<main class="admin-main add-customer">
     <header class="add-customer__header">
-        <!-- TODO (#14/#19): terug naar de klantenlijst zodra die bestaat. -->
-        <a class="add-customer__back" href="index.php" aria-label="Terug">
+        <a class="add-customer__back" href="klanten.php" aria-label="Terug">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
         </a>
         <div>
@@ -291,7 +292,7 @@ require __DIR__ . '/../includes/header.php';
         </aside>
 
         <div class="add-customer__actions">
-            <a class="btn btn--secondary" href="index.php">Annuleren</a>
+            <a class="btn btn--secondary" href="klanten.php">Annuleren</a>
             <button class="btn btn--primary" type="submit">Klant opslaan</button>
         </div>
     </form>
