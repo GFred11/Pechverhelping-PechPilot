@@ -57,7 +57,7 @@ SET @year_start = STR_TO_DATE(
   '%Y-%m-%d %H:%i:%s'
 );
 
-INSERT INTO `assistance_call`
+INSERT IGNORE INTO `assistance_call`
   (`id`, `fk_subscription_vehicle_id`, `fk_employee_id`, `status`, `requested_at`, `accepted_at`, `completed_at`,
    `breakdown_address`, `problem_description`, `call_no_in_year`, `extra_fee_incl_vat`, `resolution_type`)
 VALUES
