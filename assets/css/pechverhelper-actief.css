@@ -244,14 +244,14 @@
 
     .active-call-page {
         display: grid;
-        grid-template-columns: 340px minmax(520px, 1fr);
+        grid-template-columns: 380px minmax(560px, 1fr);
         min-height: 100vh;
         margin-left: 220px;
     }
 
     .active-call-content {
         z-index: 4;
-        padding: 18px 16px;
+        padding: 18px 24px;
         border-right: 1px solid var(--gray-200);
         background: var(--white);
     }
@@ -273,17 +273,17 @@
         min-height: 100vh;
         overflow: hidden;
         background:
-            linear-gradient(var(--gray-200) 2px, transparent 2px),
-            linear-gradient(90deg, var(--gray-200) 2px, transparent 2px),
+            linear-gradient(var(--gray-200) 1px, transparent 1px),
+            linear-gradient(90deg, var(--gray-200) 1px, transparent 1px),
             var(--gray-50);
-        background-size: 120px 120px;
+        background-size: 150px 150px;
     }
 
     .active-call-map__summary {
         position: absolute;
         z-index: 5;
-        top: 22px;
-        left: 32px;
+        top: 20px;
+        left: 24px;
         display: grid;
         grid-template-columns: 38px 1fr auto;
         width: 320px;
@@ -334,24 +334,25 @@
     }
 
     .active-call-map__route--vertical {
-        top: 145px;
-        left: 38%;
+        top: 160px;
+        left: 22%;
         width: 7px;
-        height: 280px;
+        height: 290px;
     }
 
     .active-call-map__route--horizontal {
         bottom: 180px;
-        left: 38%;
-        width: 240px;
+        left: 22%;
+        width: 180px;
         height: 7px;
     }
 
     .active-call-map::before {
         position: absolute;
-        top: 300px;
-        right: 70px;
-        width: 150px;
+        z-index: 1;
+        right: 220px;
+        bottom: 300px;
+        width: 360px;
         height: 12px;
         background: #ffd230;
         content: "";
@@ -370,13 +371,13 @@
     }
 
     .active-call-map__helper {
-        top: 128px;
-        left: calc(34% - 20px);
+        top: 142px;
+        left: calc(22% - 20px);
     }
 
     .active-call-map__customer {
-        right: 28%;
-        bottom: 150px;
+        right: 22%;
+        bottom: 300px;
         border-color: var(--yellow-100);
     }
 }
