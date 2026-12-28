@@ -1,0 +1,434 @@
+/* Admindashboard – Figma: A1 · Dashboard – Winstgevendheid */
+
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-8) var(--space-10);
+}
+
+.dashboard h2 {
+    font-size: var(--fs-h3);
+}
+
+.dashboard p,
+.dashboard dl,
+.dashboard dd {
+    margin: 0;
+}
+
+.muted {
+    color: var(--gray-500);
+    font-size: var(--fs-body-m);
+}
+
+.small {
+    font-size: var(--fs-caption);
+    font-weight: 500;
+}
+
+.visually-hidden {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.dashboard__top,
+.chart__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.year-picker {
+    display: flex;
+    height: 44px;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-s);
+    background: var(--white);
+    font: 600 var(--fs-body-m) var(--font);
+}
+
+.year-picker select {
+    border: 0;
+    background: transparent;
+    font: inherit;
+}
+
+/* Cijferkaarten */
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kpi,
+.panel {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    background: var(--white);
+}
+
+.kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: var(--space-5);
+}
+
+.kpi__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--gray-500);
+    font-size: var(--fs-body-m);
+    font-weight: 600;
+}
+
+.kpi__icon {
+    display: grid;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--yellow-100);
+}
+
+.kpi__value {
+    font-size: var(--fs-kpi);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 38px;
+}
+
+.kpi__note {
+    color: var(--gray-500);
+    font-size: var(--fs-caption);
+    font-weight: 500;
+}
+
+.chip {
+    margin-right: var(--space-1);
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--green-100);
+    color: var(--green-500);
+}
+
+.kpi--dark {
+    border-color: var(--black);
+    background: var(--black);
+}
+
+.kpi--dark .kpi__head,
+.kpi--dark .kpi__note {
+    color: var(--gray-300);
+}
+
+.kpi--dark .kpi__icon {
+    background: var(--yellow-500);
+}
+
+.kpi--dark .kpi__value {
+    color: var(--yellow-500);
+}
+
+/* Grafiek en winstgevendheid */
+.dashboard__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+    gap: var(--space-5);
+}
+
+.chart,
+.breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-6);
+}
+
+.legend {
+    display: flex;
+    gap: var(--space-4);
+    color: var(--gray-700);
+    font-size: var(--fs-caption);
+    font-weight: 500;
+}
+
+.legend__key::before {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 3px;
+    content: "";
+}
+
+.legend__key--revenue::before,
+.plot__bar--revenue {
+    background: var(--yellow-500);
+}
+
+.legend__key--costs::before,
+.plot__bar--costs {
+    background: var(--black);
+}
+
+.plot {
+    display: flex;
+    height: 260px;
+    gap: var(--space-3);
+    color: var(--gray-500);
+    font-size: var(--fs-caption);
+    font-weight: 500;
+}
+
+.plot__axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 22px;
+    text-align: right;
+}
+
+.plot__months {
+    display: flex;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.plot__month {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.plot__bars {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    align-items: flex-end;
+    gap: var(--space-1);
+}
+
+.plot__bar {
+    width: 14px;
+    border-radius: 4px 4px 0 0;
+}
+
+.plot__label {
+    line-height: 14px;
+}
+
+.warning {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-s);
+    background: var(--red-100);
+    font-size: var(--fs-body-m);
+    font-weight: 600;
+}
+
+.breakdown dl {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.breakdown dl div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.breakdown dt,
+.breakdown dd {
+    font-size: var(--fs-body-m);
+    font-weight: 600;
+}
+
+.breakdown dd {
+    white-space: nowrap;
+}
+
+.breakdown dt span {
+    display: block;
+    color: var(--gray-500);
+    font-size: var(--fs-caption);
+    font-weight: 500;
+}
+
+.breakdown .negative {
+    color: var(--red-500);
+}
+
+.breakdown .breakdown__total {
+    padding-top: 14px;
+    border-top: 1px solid var(--gray-200);
+}
+
+.breakdown__total dt,
+.breakdown__total dd {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+}
+
+.breakeven {
+    padding: 14px var(--space-4);
+    border-radius: var(--radius-m);
+    background: var(--yellow-100);
+    font-size: var(--fs-body-m);
+}
+
+.breakeven h3 {
+    margin-bottom: 6px;
+    color: var(--gray-700);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Live oproepen */
+.live {
+    overflow: hidden;
+}
+
+.live__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px var(--space-6);
+}
+
+.live__all {
+    margin-left: auto;
+    color: var(--black);
+    font-size: var(--fs-body-m);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.live__scroll {
+    overflow-x: auto;
+}
+
+.live table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-body-m);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.live th {
+    padding: 10px var(--space-3);
+    background: var(--gray-50);
+    color: var(--gray-500);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.live td {
+    height: 60px;
+    padding: 0 var(--space-3);
+    border-top: 1px solid var(--gray-200);
+}
+
+.live th:first-child,
+.live td:first-child {
+    padding-left: var(--space-6);
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px var(--space-3) 5px 10px;
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-caption);
+    font-weight: 500;
+}
+
+.status::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    content: "";
+}
+
+.status--wait {
+    background: var(--yellow-100);
+}
+
+.status--wait::before {
+    background: var(--yellow-600);
+}
+
+.status--busy {
+    background: var(--blue-100);
+    color: var(--blue-500);
+}
+
+.status--busy::before {
+    background: var(--blue-500);
+}
+
+@media (max-width: 1279px) {
+    .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard__row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 599px) {
+    .dashboard {
+        padding: var(--space-4);
+    }
+
+    .kpis {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .chart {
+        padding: var(--space-4);
+    }
+
+    .plot__bar {
+        width: 6px;
+    }
+
+    .plot__bars {
+        gap: 2px;
+    }
+
+    .plot__label {
+        font-size: 10px;
+    }
+}
