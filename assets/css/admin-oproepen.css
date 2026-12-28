@@ -166,6 +166,13 @@
     font-size: var(--fs-caption);
     font-weight: 500;
     white-space: nowrap;
+    color: var(--black);
+}
+
+/* components.css geeft elke .badge een bolletje: op deze pagina heeft alleen "Wacht" er een. */
+.badge--new::before,
+.badge--fee::before {
+    content: none;
 }
 
 .badge--waiting {

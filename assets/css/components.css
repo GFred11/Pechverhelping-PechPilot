@@ -1,26 +1,130 @@
-/* Herbruikbare componenten – zie issue "Componenten in CSS".
-   Eén voorbeeld staat er al: de primaire knop. Werk de rest uit volgens Figma. */
+/* Herbruikbare componenten – issue #7. Laad eerst variables.css. */
 
+/* Knoppen: combineer .btn met een variant en eventueel een maat. */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    height: 56px;
-    padding: 0 var(--space-6);
-    border: 0;
+    min-height: 56px;
+    padding: var(--space-2) var(--space-6);
+    border: 1px solid transparent;
     border-radius: var(--radius-m);
-    font: 700 var(--fs-body-l) / 1 var(--font);
+    font: 700 var(--fs-body-l) / 1.25 var(--font);
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
+    background: var(--yellow-500);
+    color: var(--black);
+}
+
+/* L is de standaardmaat, M is compacter. */
+.btn--l {
+    min-height: 56px;
+    padding-inline: var(--space-6);
+}
+
+.btn--m {
+    min-height: 44px;
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-s);
+    font-size: var(--fs-body-m);
 }
 
 .btn--primary {
     background: var(--yellow-500);
     color: var(--black);
 }
-.btn--primary:hover {
+
+.btn--primary:hover:not(:disabled) {
     background: var(--yellow-600);
+}
+
+.btn--secondary {
+    background: var(--white);
+    color: var(--black);
+    border-color: var(--gray-500);
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background: var(--gray-100);
+    border-color: var(--black);
+}
+
+.btn--dark {
+    background: var(--black);
+    color: var(--white);
+}
+
+.btn--dark:hover:not(:disabled) {
+    background: var(--gray-700);
+}
+
+.btn--ghost {
+    background: transparent;
+    color: var(--black);
+}
+
+.btn--ghost:hover:not(:disabled) {
+    background: var(--gray-100);
+}
+
+/* Zichtbare focusring voor bediening met het toetsenbord. */
+.btn:focus-visible {
+    outline: 3px solid var(--blue-500);
+    outline-offset: 3px;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Badges: kleur is nooit de enige indicator, gebruik ook een tekstlabel. */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    width: fit-content;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    font: 600 var(--fs-caption) / 1.5 var(--font);
+    background: var(--gray-100);
+    color: var(--gray-700);
+}
+
+.badge::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.badge--nieuw {
+    background: var(--yellow-100);
+    color: var(--gray-700);
+}
+
+.badge--onderweg {
+    background: var(--blue-100);
+    color: var(--blue-500);
+}
+
+.badge--afgerond {
+    background: var(--green-100);
+    color: color-mix(in srgb, var(--green-500) 70%, var(--black));
+}
+
+.badge--geannuleerd {
+    background: var(--red-100);
+    color: color-mix(in srgb, var(--red-500) 75%, var(--black));
+}
+
+.badge--neutraal {
+    background: var(--gray-100);
+    color: var(--gray-700);
 }
 
 .pechverhelper-bottom-nav {
@@ -84,5 +188,4 @@
     color: var(--black);
 }
 
-/* TODO: .btn--secondary, .btn--dark, .btn--ghost, .btn--m
-   TODO: .input, .badge (nieuw/onderweg/afgerond/geannuleerd/neutraal), .card, .sidebar */
+/* TODO: .input, .card, .sidebar */
