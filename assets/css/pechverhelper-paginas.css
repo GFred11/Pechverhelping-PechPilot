@@ -209,14 +209,15 @@
 
 .helper-active-layout {
     display: grid;
-    grid-template-columns: minmax(300px, 380px) minmax(420px, 1fr);
+    grid-template-columns: 1fr;
     gap: 24px;
+    width: 100%;
     max-width: none !important;
 }
 
 .helper-route-map {
     position: relative;
-    min-height: 620px;
+    min-height: 420px;
     overflow: hidden;
     border: 1px solid var(--gray-200);
     background:
@@ -320,12 +321,52 @@
     transform-origin: right center;
 }
 
+.helper-route-map__yellow-route {
+    position: absolute;
+    z-index: 1;
+    right: 18%;
+    bottom: 210px;
+    width: 260px;
+    height: 12px;
+    background: #ffd230;
+    transform: rotate(-38deg);
+    transform-origin: right center;
+}
+
 @media (max-width: 767px) {
     .helper-active-layout {
         grid-template-columns: 1fr;
     }
 
     .helper-route-map {
-        display: none;
+        display: block;
+        min-height: 330px;
+        margin-top: var(--space-3);
+    }
+
+    .helper-route-map__summary {
+        top: 12px;
+        left: 12px;
+        width: calc(100% - 24px);
+    }
+
+    .helper-route-map__helper {
+        top: 120px;
+    }
+
+    .helper-route-map__customer {
+        right: 14%;
+        bottom: 80px;
+    }
+
+    .helper-route-map::before {
+        top: 136px;
+        left: 24%;
+        height: 180px;
+    }
+
+    .helper-route-map::after {
+        bottom: 104px;
+        width: 55%;
     }
 }
