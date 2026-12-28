@@ -11,6 +11,11 @@ class Subscription
         'inactive',
     ];
 
+    // Het jaarabonnement (README, bedrijfsregels): €200 excl. btw per voertuig, 21% btw, 3 oproepen per jaar.
+    public const PRICE_EXCL_VAT = 200.00;
+    public const VAT_RATE = 21.00;
+    public const INCLUDED_CALLS = 3;
+
     private ?int $id;
     private ?int $customerId;
     private string $status;
@@ -141,5 +146,56 @@ class Subscription
         ]);
 
         return (int) $statement->fetchColumn();
+    }
+
+    // Start een abonnement van 1 jaar voor een klant (issue #19) en koppelt al zijn voertuigen eraan.
+    // Wordt opgeroepen binnen de transactie van Customer::activate().
+    // $vehicles: de voertuigen (Vehicle-objecten) die onder het abonnement vallen.
+    // $paid = true: de betaling is ontvangen, dan bewaren we ook wanneer (kolom paid_at).
+    public static function startForCustomer(int $customerId, array $vehicles, bool $paid): self
+    {
+        if ($vehicles === []) {
+            throw new DomainException('Deze klant heeft nog geen voertuig.');
+        }
+
+        $start = new DateTimeImmutable();
+        $subscription = new self(null, $customerId, 'active', $start, $start->modify('+1 year'), self::INCLUDED_CALLS);
+
+        $connection = Db::getConnection();
+        $statement = $connection->prepare(
+            'INSERT INTO subscription (fk_customer_id, status, start_date, end_date, paid_at, vat_rate, included_calls)
+            VALUES (:customer, :status, :start, :end, :paid_at, :vat, :calls)'
+        );
+        $statement->execute([
+            ':customer' => $customerId,
+            ':status' => 'active',
+            ':start' => $start->format('Y-m-d H:i:s'),
+            ':end' => $start->modify('+1 year')->format('Y-m-d H:i:s'),
+            ':paid_at' => $paid ? $start->format('Y-m-d H:i:s') : null,
+            ':vat' => self::VAT_RATE,
+            ':calls' => self::INCLUDED_CALLS,
+        ]);
+        $subscription->setId((int) $connection->lastInsertId());
+
+        // Elk voertuig van de klant valt onder dit abonnement (tabel subscription_vehicle).
+        $link = $connection->prepare(
+            'INSERT INTO subscription_vehicle (fk_vehicle_id, fk_subscription_id, discount_rate, annual_price_excl_vat)
+            VALUES (:vehicle, :subscription, 0, :price)'
+        );
+        foreach ($vehicles as $vehicle) {
+            $link->execute([
+                ':vehicle' => $vehicle->getId(),
+                ':subscription' => $subscription->getId(),
+                ':price' => self::PRICE_EXCL_VAT,
+            ]);
+        }
+
+        return $subscription;
+    }
+
+    // De jaarprijs excl. btw voor dit abonnement: €200 per voertuig.
+    public static function priceForVehicles(int $vehicleCount): float
+    {
+        return self::PRICE_EXCL_VAT * $vehicleCount;
     }
 }
