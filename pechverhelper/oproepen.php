@@ -1,0 +1,81 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../bootstrap.php';
+
+$activeTab = 'oproepen';
+$pageTitle = 'PechPilot – Mijn oproepen';
+require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../includes/nav-pechverhelper.php';
+?>
+<link rel="stylesheet" href="/assets/css/pechverhelper-oproepen.css">
+
+<main class="assigned-calls-page">
+    <aside class="assigned-calls-sidebar" aria-label="Pechverhelper navigatie">
+        <a class="assigned-calls-sidebar__brand" href="/pechverhelper/oproepen.php" aria-label="PechPilot">
+            <span class="assigned-calls-sidebar__brand-mark">P</span>
+            <strong>PechPilot</strong>
+        </a>
+        <nav class="assigned-calls-sidebar__nav" aria-label="Hoofdnavigatie">
+            <a class="assigned-calls-sidebar__link assigned-calls-sidebar__link--active" href="/pechverhelper/oproepen.php" aria-current="page">
+                <span aria-hidden="true">♧</span>
+                Oproepen
+            </a>
+            <a class="assigned-calls-sidebar__link" href="/pechverhelper/actief.php">
+                <span aria-hidden="true">⌖</span>
+                Actief
+            </a>
+            <a class="assigned-calls-sidebar__link" href="/pechverhelper/uitbetalingen.php">
+                <span aria-hidden="true">€</span>
+                Uitbetalingen
+            </a>
+            <a class="assigned-calls-sidebar__link" href="/pechverhelper/profiel.php">
+                <span aria-hidden="true">♙</span>
+                Profiel
+            </a>
+        </nav>
+        <div class="assigned-calls-sidebar__profile">
+            <span class="assigned-calls-sidebar__avatar">TV</span>
+            <span>
+                <strong>Tom Verhoeven</strong>
+                <small>Pechverhelper</small>
+            </span>
+        </div>
+    </aside>
+
+    <header class="assigned-calls-page__header">
+        <p class="assigned-calls-page__eyebrow">Pechverhelper · PV-017</p>
+        <div class="assigned-calls-page__title-row">
+            <h1>Hoi Tom</h1>
+            <span class="assigned-calls-page__avatar" aria-label="Tom Verhoeven">TV</span>
+        </div>
+        <section class="assigned-calls-notice" aria-label="Beschikbaarheid">
+            <span>
+                <strong>Je bent beschikbaar</strong>
+                <small>Je ontvangt nieuwe oproepen in je buurt</small>
+            </span>
+            <span class="assigned-calls-notice__toggle" aria-hidden="true"></span>
+        </section>
+    </header>
+
+    <section class="assigned-calls-map" aria-label="Kaart met oproeplocaties">
+        <span class="assigned-calls-map__road assigned-calls-map__road--one"></span>
+        <span class="assigned-calls-map__road assigned-calls-map__road--two"></span>
+        <span class="assigned-calls-map__point assigned-calls-map__point--one"></span>
+        <span class="assigned-calls-map__point assigned-calls-map__point--center"></span>
+        <span class="assigned-calls-map__point assigned-calls-map__point--two"></span>
+        <span class="assigned-calls-map__point assigned-calls-map__point--three"></span>
+    </section>
+
+    <section class="assigned-calls-section" aria-labelledby="assigned-calls-title">
+        <h2 id="assigned-calls-title" class="assigned-calls-section__title">Toegewezen aan jou</h2>
+        <p class="assigned-calls-section__source">door de centrale</p>
+    </section>
+
+    <p class="assigned-calls-page__error" id="call-error" role="alert" hidden></p>
+    <div id="call-list" class="assigned-calls-page__list" aria-live="polite"></div>
+</main>
+
+<script src="../assets/js/mijn-oproepen.js"></script>
+</body>
+</html>
