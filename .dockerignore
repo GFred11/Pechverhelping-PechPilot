@@ -1,0 +1,25 @@
+# Bestanden die NIET mee naar de webserver (Railway) gaan.
+# Alles wat in de Docker-image zit, kan iedereen via de URL downloaden.
+
+# Git en GitHub
+.git
+.github
+.gitignore
+
+# Database-bestanden: bevatten de structuur en wachtwoord-hashes van de testaccounts
+database
+
+# Scripts en uitleg voor het team
+scripts
+**/*.md
+
+# Instellingen van de editor
+.vscode
+.DS_Store
+
+# Eigen instellingen met wachtwoorden (staat ook in .gitignore)
+includes/config.php
+
+# Docker zelf
+Dockerfile
+.dockerignore
