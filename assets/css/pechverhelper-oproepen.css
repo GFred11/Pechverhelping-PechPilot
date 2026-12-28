@@ -1,0 +1,384 @@
+.assigned-calls-page {
+    width: 100%;
+    max-width: 430px;
+    min-height: calc(100vh - 64px);
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-5) 96px;
+}
+
+.assigned-calls-sidebar {
+    display: none;
+}
+
+.assigned-calls-page__header {
+    margin-bottom: var(--space-5);
+}
+
+.assigned-calls-page__eyebrow {
+    margin: 0 0 var(--space-1);
+    color: var(--gray-500);
+    font-size: var(--fs-caption);
+}
+
+.assigned-calls-page__title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.assigned-calls-page__avatar {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--yellow-500);
+    font-size: var(--fs-body-m);
+    font-weight: 800;
+}
+
+.assigned-calls-notice,
+.assigned-calls-map,
+.assigned-calls-section {
+    display: none;
+}
+
+.assigned-calls-page__error {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-s);
+    background: var(--red-100);
+    color: var(--red-500);
+}
+
+.assigned-calls-page__list {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.assigned-call-card {
+    padding: var(--space-4);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-l);
+    background: var(--white);
+}
+
+.assigned-call-card__problem {
+    font-size: var(--fs-body-l);
+}
+
+.assigned-call-card__address,
+.assigned-call-card__elapsed {
+    color: var(--gray-500);
+    font-size: var(--fs-body-m);
+}
+
+.assigned-call-card__address {
+    margin: var(--space-2) 0;
+}
+
+.assigned-call-card__elapsed {
+    margin: 0;
+}
+
+.assigned-call-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+.assigned-call-card__button {
+    min-width: 88px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: var(--yellow-500);
+    color: var(--black);
+    font: 700 var(--fs-body-m) / 1 var(--font);
+    cursor: pointer;
+}
+
+.assigned-call-card__button:hover {
+    background: var(--yellow-600);
+}
+
+.assigned-calls-empty {
+    padding: var(--space-8) var(--space-5);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-l);
+    background: var(--white);
+    text-align: center;
+}
+
+.assigned-calls-empty h2 {
+    font-size: var(--fs-h3);
+}
+
+.assigned-calls-empty p {
+    margin: var(--space-2) 0 0;
+    color: var(--gray-500);
+    font-size: var(--fs-body-m);
+}
+
+@media (min-width: 1024px) {
+    body {
+        overflow: hidden;
+        background: var(--gray-100);
+    }
+
+    .pechverhelper-bottom-nav {
+        display: none;
+    }
+
+    .assigned-calls-sidebar {
+        position: fixed;
+        z-index: 20;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        width: 220px;
+        flex-direction: column;
+        padding: 24px 16px 16px;
+        background: #101728;
+        color: var(--white);
+    }
+
+    .assigned-calls-sidebar__brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 28px;
+        color: var(--white);
+        text-decoration: none;
+    }
+
+    .assigned-calls-sidebar__brand-mark,
+    .assigned-calls-sidebar__avatar {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--yellow-500);
+        color: var(--black);
+        font-weight: 800;
+    }
+
+    .assigned-calls-sidebar__nav {
+        display: grid;
+        gap: 6px;
+    }
+
+    .assigned-calls-sidebar__link {
+        display: flex;
+        height: 44px;
+        align-items: center;
+        gap: 12px;
+        padding: 0 12px;
+        border-radius: 10px;
+        color: #9da3af;
+        text-decoration: none;
+    }
+
+    .assigned-calls-sidebar__link--active {
+        background: var(--yellow-500);
+        color: var(--black);
+        font-weight: 700;
+    }
+
+    .assigned-calls-sidebar__profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: auto;
+        padding: 12px;
+        border-radius: 12px;
+        background: #20263a;
+        font-size: 12px;
+    }
+
+    .assigned-calls-sidebar__profile small {
+        display: block;
+        color: #9da3af;
+    }
+
+    .assigned-calls-sidebar__avatar {
+        flex: none;
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+    }
+
+    .assigned-calls-page {
+        max-width: none;
+        min-height: 100vh;
+        margin: 0 0 0 220px;
+        padding: 32px max(24px, calc((100% - 760px) / 2));
+        overflow-y: auto;
+        background: var(--gray-100);
+    }
+
+    .assigned-calls-page__header {
+        max-width: 520px;
+        margin: 0 auto 18px;
+    }
+
+    .assigned-calls-page__eyebrow {
+        text-align: center;
+    }
+
+    .assigned-calls-page__title-row {
+        position: relative;
+        justify-content: center;
+    }
+
+    .assigned-calls-page__title-row h1 {
+        font-size: 26px;
+    }
+
+    .assigned-calls-page__avatar {
+        position: absolute;
+        right: 0;
+    }
+
+    .assigned-calls-notice {
+        display: flex;
+        height: 52px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 18px;
+        padding: 8px 12px;
+        border-radius: 12px;
+        background: #101728;
+        color: var(--white);
+    }
+
+    .assigned-calls-notice strong,
+    .assigned-calls-notice small {
+        display: block;
+    }
+
+    .assigned-calls-notice strong {
+        font-size: 13px;
+    }
+
+    .assigned-calls-notice small {
+        color: #b5bac5;
+        font-size: 10px;
+    }
+
+    .assigned-calls-notice__toggle {
+        width: 36px;
+        height: 20px;
+        border-radius: var(--radius-pill);
+        background: var(--yellow-500);
+        box-shadow: inset 18px 0 0 #101728;
+        border: 2px solid var(--yellow-500);
+    }
+
+    .assigned-calls-map {
+        position: relative;
+        display: block;
+        height: 150px;
+        max-width: 520px;
+        margin: 0 auto 12px;
+        overflow: hidden;
+    }
+
+    .assigned-calls-map__road {
+        position: absolute;
+        height: 8px;
+        background: #f0cf66;
+        transform-origin: left center;
+    }
+
+    .assigned-calls-map__road--one {
+        top: 92px;
+        left: 40px;
+        width: 440px;
+        transform: rotate(-19deg);
+    }
+
+    .assigned-calls-map__road--two {
+        top: 20px;
+        left: 140px;
+        width: 260px;
+        background: #dfe3e8;
+        transform: rotate(90deg);
+    }
+
+    .assigned-calls-map__point {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--black);
+        border-radius: 50%;
+        background: var(--yellow-500);
+    }
+
+    .assigned-calls-map__point--one { top: 54px; left: 145px; }
+    .assigned-calls-map__point--center { top: 82px; left: 260px; box-shadow: 0 0 0 8px rgba(17,17,17,.12); }
+    .assigned-calls-map__point--two { top: 108px; left: 310px; }
+    .assigned-calls-map__point--three { top: 74px; left: 360px; }
+
+    .assigned-calls-section {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        max-width: 520px;
+        margin: 0 auto var(--space-2);
+    }
+
+    .assigned-calls-section__title {
+        font-size: var(--fs-body-l);
+    }
+
+    .assigned-calls-section__source {
+        margin: 0;
+        color: var(--gray-500);
+        font-size: var(--fs-caption);
+    }
+
+    .assigned-calls-page__error,
+    .assigned-calls-page__list {
+        max-width: 520px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .assigned-calls-page__list {
+        gap: 12px;
+    }
+
+    .assigned-call-card {
+        min-height: 100px;
+        padding: 14px 18px;
+        border: 1px solid var(--gray-300);
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(17,17,17,.04);
+    }
+
+    .assigned-call-card:first-child {
+        border: 2px solid var(--black);
+    }
+
+    .assigned-call-card__problem {
+        font-size: var(--fs-body-m);
+    }
+
+    .assigned-call-card__address {
+        margin: 2px 0 0;
+    }
+
+    .assigned-call-card__footer {
+        margin-top: 8px;
+    }
+
+    .assigned-call-card__button {
+        height: 40px;
+        min-width: 74px;
+    }
+}

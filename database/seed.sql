@@ -76,4 +76,8 @@ VALUES
   (7, 4, 1, 'solved', DATE_ADD(@year_start, INTERVAL 6 DAY), DATE_ADD(@year_start, INTERVAL 6 DAY) + INTERVAL 1 HOUR, DATE_ADD(@year_start, INTERVAL 6 DAY) + INTERVAL 2 HOUR,
    'Parklaan 14, Gent', 'Motor start niet', 3, 0.00, 'repaired'),
   (8, 4, NULL, 'open', DATE_ADD(@year_start, INTERVAL 7 DAY), NULL, NULL,
-   'Parklaan 14, Gent', 'Pech met de versnellingsbak', 4, 80.00, 'none');
+   'Parklaan 14, Gent', 'Pech met de versnellingsbak', 4, 80.00, 'none'),
+  (9, 2, 1, 'assigned', DATE_SUB(NOW(), INTERVAL 42 MINUTE), NULL, NULL,
+   'Stationsstraat 21, Mechelen', 'Lege batterij', 1, 0.00, 'none'),
+  (10, 3, 1, 'assigned', DATE_SUB(NOW(), INTERVAL 95 MINUTE), NULL, NULL,
+   'Schoolstraat 8, Leuven', 'Lekke band', 2, 0.00, 'none');
