@@ -5,14 +5,15 @@ require_once __DIR__ . '/../bootstrap.php';
 
 // Alleen een ingelogde admin mag deze pagina zien (issue #12).
 User::requireRole('admin');
-// TODO (issue #14): de sidebar toevoegen.
 
 $pageTitle = 'PechPilot – Oproepen';
+$activeMenu = 'oproepen';
 require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../includes/nav-admin.php';
 ?>
 <link rel="stylesheet" href="../assets/css/admin-oproepen.css">
 
-<main class="calls-page">
+<main class="admin-main calls-page">
     <header>
         <h1>Oproepen</h1>
         <p class="calls-page__subtitle">Open pechoproepen, live</p>
