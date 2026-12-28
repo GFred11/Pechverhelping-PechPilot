@@ -10,7 +10,13 @@ const paymentBox = document.querySelector('#payment-received');
 const confirmButton = document.querySelector('#activate-confirm');
 const cancelButton = document.querySelector('#activate-cancel');
 const errorText = document.querySelector('#activate-error');
-const message = document.querySelector('#activate-message');
+// Melding na het activeren: bovenaan de tabel invoegen (role="status": schermlezers lezen ze voor).
+const message = document.createElement('p');
+message.className = 'activate-message';
+message.setAttribute('role', 'status');
+message.tabIndex = -1;
+message.hidden = true;
+document.querySelector('.live')?.before(message);
 
 let currentButton = null; // de knop "Activeren" in de rij waarop geklikt werd
 
@@ -88,15 +94,13 @@ form.addEventListener('submit', async (event) => {
 
         // Stap 4: de server zei OK → de rij aanpassen.
         const row = button.closest('tr');
-        const badge = row.querySelector('[data-status]');
+        const badge = row.querySelector('[data-cell="status"] .status');
         badge.textContent = result.status;
-        badge.classList.replace('badge--neutraal', 'badge--afgerond');
-        // "2027-12-28" → "28 dec 2027", zoals de andere rijen
-        row.querySelector('[data-valid-until]').textContent = new Date(`${result.validUntil}T12:00:00`)
-            .toLocaleDateString('nl-BE', { day: 'numeric', month: 'short', year: 'numeric' })
-            .replace('.', '');
-        row.classList.remove('customers__row--inactive');
-        row.querySelector('[data-action]').textContent = '';
+        badge.className = 'status status--ok';
+        row.querySelector('[data-cell="end"]').textContent = result.validUntil;
+        row.querySelector('[data-cell="open"]').textContent = '€0'; // de factuur is meteen betaald
+        row.classList.remove('row--inactive');
+        row.querySelector('[data-cell="action"]').textContent = '';
 
         message.textContent = `${button.dataset.name} is actief. Factuur ${result.invoice.number} van €${result.invoice.total.toFixed(2).replace('.', ',')} is aangemaakt.`;
         message.hidden = false;

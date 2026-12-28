@@ -257,27 +257,6 @@ class Customer
         return ['subscription' => $subscription, 'invoice' => $invoice];
     }
 
-    // Alle klanten voor de klantenlijst van de admin, met naam, e-mail, aantal voertuigen en status.
-    // Geeft gewone rijen (arrays) terug: deze lijst is enkel om te tonen.
-    public static function findAllForAdmin(): array
-    {
-        $statement = Db::getConnection()->prepare(
-            'SELECT c.id, c.customer_no, c.city, u.first_name, u.last_name, u.email, u.phone, u.is_active,
-                (SELECT COUNT(*) FROM vehicle v WHERE v.fk_customer_id = c.id) AS vehicles,
-                (SELECT CONCAT(v.brand, \' \', v.model, \' · \', v.licence_plate) FROM vehicle v
-                    WHERE v.fk_customer_id = c.id ORDER BY v.id LIMIT 1) AS first_vehicle,
-                (SELECT MAX(s.end_date) FROM subscription s
-                    WHERE s.fk_customer_id = c.id AND s.status = :active) AS subscription_end
-            FROM customer c
-            INNER JOIN users u ON u.id = c.fk_user_id
-            WHERE u.role = :role
-            ORDER BY u.is_active ASC, c.id DESC'
-        );
-        $statement->execute([':active' => 'active', ':role' => 'customer']);
-
-        return $statement->fetchAll();
-    }
-
     // Een klant opzoeken met zijn eigen id (customer.id), of null.
     public static function findById(int $id): ?self
     {

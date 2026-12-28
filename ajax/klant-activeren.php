@@ -54,7 +54,7 @@ $invoice = $result['invoice'];
 respond(200, [
     'customerId' => $customerId,
     'status' => 'Actief',
-    'validUntil' => $result['subscription']->getEndDate()?->format('Y-m-d'),
+    'validUntil' => $result['subscription']->getEndDate()?->format('d/m/Y'),
     'invoice' => [
         'number' => $invoice->getInvoiceNo(),
         'exclVat' => $invoice->getSubtotalExclVat(),
