@@ -32,6 +32,7 @@ $invoiceExamples = [
     <title>PechPilot – <?= $showInvoices ? 'Facturen' : 'Home' ?></title>
     <link rel="stylesheet" href="assets/css/variables.css" />
     <link rel="stylesheet" href="styling/home.css" />
+    <link rel="stylesheet" href="assets/css/klant-nav.css" />
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
@@ -216,46 +217,11 @@ $invoiceExamples = [
     </main>
     <?php endif; ?>
 
-    <nav class="bottom-nav" aria-label="Hoofdnavigatie">
-      <ul class="nav-list">
-        <li>
-          <a class="nav-item" href="index.php"<?= $showInvoices ? '' : ' aria-current="page"' ?>>
-            <span class="nav-icon"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-home"></use></svg
-            ></span>
-            Home
-          </a>
-        </li>
-        <li>
-          <button class="nav-item" type="button" commandfor="report" command="show-modal">
-            <span class="nav-icon"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-warning"></use></svg
-            ></span>
-            Pech melden
-          </button>
-        </li>
-        <li>
-          <a class="nav-item" href="index.php?pagina=facturen"<?= $showInvoices ? ' aria-current="page"' : '' ?>>
-            <span class="nav-icon"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-invoice"></use></svg
-            ></span>
-            Facturen
-          </a>
-        </li>
-        <li>
-          <a class="nav-item" href="klant/profiel.php<?= DemoCustomerProfile::isLocalRequest() ? '?demo=1' : '' ?>">
-            <span class="nav-icon"
-              ><svg class="icon" aria-hidden="true">
-                <use href="#icon-profile"></use></svg
-            ></span>
-            Profiel
-          </a>
-        </li>
-      </ul>
-    </nav>
+    <?php
+    $navActive = $showInvoices ? 'facturen' : 'home';
+    $navProfileUrl = 'klant/profiel.php' . (DemoCustomerProfile::isLocalRequest() ? '?demo=1' : '');
+    require __DIR__ . '/includes/nav-klant.php';
+    ?>
 
     <section
       class="panel"

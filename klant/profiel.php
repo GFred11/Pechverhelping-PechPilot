@@ -111,14 +111,11 @@ $pageTitle = 'PechPilot – Profiel';
 require __DIR__ . '/../includes/header.php';
 ?>
 <link rel="stylesheet" href="<?= $escapedAssetBasePath ?>/assets/css/klant-profiel.css">
+<link rel="stylesheet" href="<?= $escapedAssetBasePath ?>/assets/css/klant-nav.css">
 <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
     <symbol id="profile-car" viewBox="0 0 24 24"><path d="m4 10 2-5h12l2 5M3 16v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4H3Zm2 0v3m14-3v3M7 13h1m8 0h1"/></symbol>
     <symbol id="profile-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
     <symbol id="profile-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="profile-home" viewBox="0 0 24 24"><path d="m4 10 8-7 8 7v11h-8v-7H9v7H4z"/></symbol>
-    <symbol id="profile-warning" viewBox="0 0 24 24"><path d="m12 3 10 17H2L12 3Zm0 6v5m0 3h.01"/></symbol>
-    <symbol id="profile-invoice" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 12h8m-8 4h6"/></symbol>
-    <symbol id="profile-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></symbol>
 </svg>
 <main class="profile-layout">
     <h1>Profiel</h1>
@@ -233,13 +230,11 @@ require __DIR__ . '/../includes/header.php';
         <a class="profile-logout" href="../logout.php">Uitloggen</a>
     <?php endif; ?>
 </main>
-<nav class="profile-nav" aria-label="Hoofdnavigatie">
-    <ul>
-        <li><a href="../index.php"><span class="profile-nav__icon"><svg class="profile-svg" aria-hidden="true"><use href="#profile-home"/></svg></span>Home</a></li>
-        <li><a href="../index.php?actie=pech"><span class="profile-nav__icon"><svg class="profile-svg" aria-hidden="true"><use href="#profile-warning"/></svg></span>Pech melden</a></li>
-        <li><a href="../index.php?pagina=facturen"><span class="profile-nav__icon"><svg class="profile-svg" aria-hidden="true"><use href="#profile-invoice"/></svg></span>Facturen</a></li>
-        <li><a href="<?= profileEscape($profileUrl) ?>" aria-current="page"><span class="profile-nav__icon"><svg class="profile-svg" aria-hidden="true"><use href="#profile-user"/></svg></span>Profiel</a></li>
-    </ul>
-</nav>
+<?php
+$navActive = 'profiel';
+$navRoot = '../';
+$navProfileUrl = $profileUrl;
+require __DIR__ . '/../includes/nav-klant.php';
+?>
 </body>
 </html>
