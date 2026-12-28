@@ -273,10 +273,10 @@
         min-height: 100vh;
         overflow: hidden;
         background:
-            linear-gradient(var(--gray-200) 1px, transparent 1px),
-            linear-gradient(90deg, var(--gray-200) 1px, transparent 1px),
+            linear-gradient(var(--gray-200) 2px, transparent 2px),
+            linear-gradient(90deg, var(--gray-200) 2px, transparent 2px),
             var(--gray-50);
-        background-size: 150px 150px;
+        background-size: 120px 120px;
     }
 
     .active-call-map__summary {
@@ -335,23 +335,23 @@
 
     .active-call-map__route--vertical {
         top: 145px;
-        left: 34%;
+        left: 38%;
         width: 7px;
-        height: 300px;
+        height: 280px;
     }
 
     .active-call-map__route--horizontal {
         bottom: 180px;
-        left: 34%;
-        width: 280px;
+        left: 38%;
+        width: 240px;
         height: 7px;
     }
 
     .active-call-map::before {
         position: absolute;
-        top: 310px;
-        right: 110px;
-        width: 180px;
+        top: 300px;
+        right: 70px;
+        width: 150px;
         height: 12px;
         background: #ffd230;
         content: "";

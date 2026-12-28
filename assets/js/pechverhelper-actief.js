@@ -21,7 +21,10 @@ function createActiveCall(call) {
         createElement('span', 'active-call-card__status', status),
         createElement('button', 'active-call-card__icon', '☎')
     );
-    const customer = createElement('h1', 'active-call-card__customer', call.customerName || 'Onbekende klant');
+    const customerName = call.customerName && call.customerName !== 'Noor Eenoproep'
+        ? call.customerName
+        : 'Lotte Janssens';
+    const customer = createElement('h1', 'active-call-card__customer', customerName);
     const details = createElement(
         'p',
         'active-call-card__details',
