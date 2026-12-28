@@ -20,6 +20,7 @@ class User
     private string $role = 'user';
     private ?string $firstName = null;
     private ?string $lastName = null;
+    private ?string $phone = null;
     private bool $active = false;
 
     public function getId(): ?int
@@ -77,7 +78,10 @@ class User
 
     public function setFirstName(?string $firstName): void
     {
-        $this->firstName = $firstName;
+        if ($firstName !== null && trim($firstName) === '') {
+            throw new InvalidArgumentException('Voornaam mag niet leeg zijn.');
+        }
+        $this->firstName = $firstName === null ? null : trim($firstName);
     }
 
     public function getLastName(): ?string
@@ -87,7 +91,39 @@ class User
 
     public function setLastName(?string $lastName): void
     {
-        $this->lastName = $lastName;
+        if ($lastName !== null && trim($lastName) === '') {
+            throw new InvalidArgumentException('Achternaam mag niet leeg zijn.');
+        }
+        $this->lastName = $lastName === null ? null : trim($lastName);
+    }
+
+    public function getPhone(): ?string
+    {
+        return $this->phone;
+    }
+
+    // Een Belgisch nummer zoals 0470 12 34 56 of +32 470 12 34 56.
+    // Spaties, punten, streepjes en / mogen; we bewaren enkel de cijfers (en een + vooraan).
+    public function setPhone(?string $phone): void
+    {
+        if ($phone === null) {
+            $this->phone = null;
+            return;
+        }
+        $clean = (string) preg_replace('/[\s.\/-]/', '', $phone);
+        if (preg_match('/^(\+32|0)[1-9][0-9]{7,8}$/', $clean) !== 1) {
+            throw new InvalidArgumentException('Vul een geldig Belgisch telefoonnummer in, bv. 0470 12 34 56.');
+        }
+        $this->phone = $clean;
+    }
+
+    // Maakt van een gewoon wachtwoord een hash. Het gewone wachtwoord wordt nergens bewaard.
+    public function setPassword(string $password): void
+    {
+        if (mb_strlen($password) < 8) {
+            throw new InvalidArgumentException('Het wachtwoord moet minstens 8 tekens hebben.');
+        }
+        $this->passwordHash = password_hash($password, PASSWORD_DEFAULT);
     }
 
     // Kolom `is_active`: een klant moet eerst door de admin geactiveerd worden.
@@ -157,13 +193,57 @@ class User
         exit;
     }
 
+    // Nieuw (nog geen id) → INSERT. Bestaat al → UPDATE.
+    public function save(): void
+    {
+        if ($this->email === '' || $this->passwordHash === null) {
+            throw new LogicException('Een gebruiker heeft minstens een e-mailadres en een wachtwoord nodig.');
+        }
+
+        $connection = Db::getConnection();
+
+        if ($this->id === null) {
+            $statement = $connection->prepare(
+                'INSERT INTO users (email, password_hash, role, first_name, last_name, phone, is_active, created_at)
+                VALUES (:email, :hash, :role, :first, :last, :phone, :active, NOW())'
+            );
+        } else {
+            $statement = $connection->prepare(
+                'UPDATE users
+                SET email = :email, password_hash = :hash, role = :role, first_name = :first,
+                    last_name = :last, phone = :phone, is_active = :active
+                WHERE id = :id'
+            );
+            $statement->bindValue(':id', $this->id);
+        }
+
+        $statement->bindValue(':email', $this->email);
+        $statement->bindValue(':hash', $this->passwordHash);
+        $statement->bindValue(':role', $this->role);
+        $statement->bindValue(':first', $this->firstName);
+        $statement->bindValue(':last', $this->lastName);
+        $statement->bindValue(':phone', $this->phone);
+        $statement->bindValue(':active', (int) $this->active);
+        $statement->execute();
+
+        if ($this->id === null) {
+            $this->id = (int) $connection->lastInsertId();
+        }
+    }
+
+    // Bestaat er al een account met dit e-mailadres?
+    public static function emailExists(string $email): bool
+    {
+        return self::findByEmail($email) !== null;
+    }
+
     // static: je roept dit op met User::findByEmail(), zonder eerst een object te hebben.
     // Logisch, want bij het inloggen weet je nog niet wie de gebruiker is.
     // Geeft een User-object terug, of null als het e-mailadres niet bestaat.
     public static function findByEmail(string $email): ?self
     {
         $statement = Db::getConnection()->prepare(
-            'SELECT id, email, password_hash, role, first_name, last_name, is_active
+            'SELECT id, email, password_hash, role, first_name, last_name, phone, is_active
             FROM users
             WHERE email = :email
             LIMIT 1'
@@ -181,8 +261,11 @@ class User
         $user->setEmail($row['email']);
         $user->setPasswordHash($row['password_hash']);
         $user->setRole($row['role'] ?? 'user');
-        $user->setFirstName($row['first_name']);
-        $user->setLastName($row['last_name']);
+        // Naam en telefoon rechtstreeks invullen: de setters weigeren lege namen en oude nummers,
+        // en een onvolledig account in de database mag het inloggen niet laten crashen.
+        $user->firstName = $row['first_name'];
+        $user->lastName = $row['last_name'];
+        $user->phone = $row['phone'];
         $user->setActive((int) $row['is_active'] === 1);
 
         return $user;

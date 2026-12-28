@@ -1,0 +1,364 @@
+/* Admin – Klant toevoegen (issue #18), Figma A6. Enkel variabelen uit variables.css. */
+
+.add-customer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    max-width: 1136px;
+    padding: var(--space-8) var(--space-10);
+}
+
+/* ---------- Kop ---------- */
+.add-customer__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.add-customer__subtitle {
+    margin: var(--space-1) 0 0;
+    font-size: var(--fs-body-m);
+    color: var(--gray-500);
+}
+
+.add-customer__back {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    color: var(--black);
+}
+
+.add-customer__back svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Meldingen bovenaan ---------- */
+.add-customer__notice {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: 14px var(--space-4);
+    border-radius: var(--radius-m);
+    font-size: var(--fs-body-m);
+}
+
+.add-customer__notice--success {
+    background: var(--green-100);
+}
+
+.add-customer__notice--error {
+    background: var(--red-100);
+}
+
+.add-customer__notice code {
+    font-weight: 700;
+}
+
+/* ---------- Twee kaarten naast elkaar ---------- */
+.add-customer__layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.card {
+    padding: var(--space-6);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    background: var(--white);
+}
+
+.add-customer h2 {
+    font-size: var(--fs-h3);
+}
+
+.add-customer__form {
+    display: flex;
+    flex-direction: column;
+}
+
+.add-customer__form section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--gray-200);
+}
+
+.add-customer__form section:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.add-customer__form section:last-child {
+    padding-bottom: 0;
+}
+
+/* Rijen met velden naast elkaar */
+.add-customer__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+}
+
+.add-customer__row--street {
+    grid-template-columns: 1fr 120px;
+}
+
+.add-customer__row--city {
+    grid-template-columns: 160px 1fr;
+}
+
+.add-customer__row--vehicle {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* ---------- Invoerveld (label + input + fout) ---------- */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.field__label {
+    padding: 0;
+    font-size: var(--fs-body-m);
+    font-weight: 600;
+}
+
+.field__input {
+    width: 100%;
+    height: 52px;
+    padding: 0 var(--space-4);
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius-s);
+    background: var(--white);
+    font: 400 var(--fs-body-l) / 24px var(--font);
+    color: var(--black);
+}
+
+.field__input::placeholder {
+    color: var(--gray-500);
+}
+
+.field__input:focus {
+    outline: 2px solid var(--yellow-500);
+    outline-offset: 1px;
+    border-color: var(--black);
+}
+
+/* Veld met een fout: rode rand, de melding staat eronder */
+.field__input[aria-invalid="true"] {
+    border-color: var(--red-500);
+    background: var(--red-100);
+}
+
+.field__error,
+.field__hint {
+    margin: 0;
+    font-size: var(--fs-caption);
+    line-height: 16px;
+}
+
+.field__error {
+    font-weight: 600;
+    color: var(--red-500);
+}
+
+.field__hint {
+    color: var(--gray-500);
+}
+
+/* ---------- Brandstof: keuzebolletjes (radio buttons die eruitzien als chips) ---------- */
+.chips {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.chips legend {
+    margin-bottom: var(--space-2);
+}
+
+.chips__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.chip {
+    position: relative;
+}
+
+.chip input {
+    position: absolute;
+    opacity: 0;
+}
+
+.chip span {
+    display: inline-block;
+    padding: 9px 14px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    font-size: var(--fs-body-m);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chip input:checked + span {
+    border-color: var(--yellow-500);
+    background: var(--yellow-500);
+}
+
+.chip input:focus-visible + span {
+    outline: 2px solid var(--black);
+    outline-offset: 2px;
+}
+
+/* ---------- Rechterkaart: wat gebeurt er hierna? ---------- */
+.add-customer__next {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.steps__item {
+    display: flex;
+    gap: var(--space-3);
+    font-size: var(--fs-body-m);
+}
+
+.steps__item strong,
+.steps__item small {
+    display: block;
+}
+
+.steps__item strong {
+    font-weight: 600;
+}
+
+.steps__item small {
+    margin-top: 2px;
+    font-size: var(--fs-caption);
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--gray-500);
+}
+
+.steps__number {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    background: var(--gray-100);
+    font-weight: 600;
+}
+
+.steps__item--current .steps__number {
+    background: var(--yellow-500);
+}
+
+.price {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px var(--space-5);
+    border-radius: var(--radius-l);
+    background: var(--black);
+}
+
+.price__label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--yellow-500);
+}
+
+.price__amount {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0;
+    font-size: var(--fs-body-m);
+    color: var(--gray-300);
+}
+
+.price__amount strong {
+    font-size: var(--fs-kpi);
+    font-weight: 800;
+    line-height: 38px;
+    letter-spacing: -0.02em;
+    color: var(--white);
+}
+
+/* ---------- Knoppen ---------- */
+.add-customer__actions {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    gap: var(--space-3);
+}
+
+/* ---------- Kleinere schermen (geen apart design: kaarten onder elkaar) ---------- */
+@media (max-width: 1024px) {
+    .add-customer {
+        padding: var(--space-6);
+    }
+
+    .add-customer__layout {
+        grid-template-columns: 1fr;
+    }
+
+    .add-customer__row--vehicle {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .add-customer {
+        padding: var(--space-4);
+    }
+
+    .add-customer__row,
+    .add-customer__row--street,
+    .add-customer__row--city,
+    .add-customer__row--vehicle {
+        grid-template-columns: 1fr;
+    }
+
+    .add-customer__actions {
+        flex-direction: column-reverse;
+    }
+
+    .add-customer__actions .btn {
+        width: 100%;
+    }
+}
