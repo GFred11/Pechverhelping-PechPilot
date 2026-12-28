@@ -165,6 +165,47 @@ class Customer
         }
     }
 
+    // Het volgende vrije klantnummer: PP-0001, PP-0002, ...
+    public static function nextCustomerNo(): string
+    {
+        $statement = Db::getConnection()->query(
+            "SELECT MAX(CAST(SUBSTRING(customer_no, 4) AS UNSIGNED)) FROM customer WHERE customer_no LIKE 'PP-%'"
+        );
+        $highest = (int) $statement->fetchColumn();
+        return sprintf('PP-%04d', $highest + 1);
+    }
+
+    // Een nieuwe klant invoeren (issue #18): login + klantgegevens + eerste voertuig.
+    // Alles in één transactie: lukt één stap niet, dan wordt NIETS opgeslagen.
+    // De klant krijgt rol 'customer' en is nog niet actief (de admin activeert hem later, #19).
+    public static function register(User $user, self $customer, Vehicle $vehicle): void
+    {
+        $connection = Db::getConnection();
+        $connection->beginTransaction();
+
+        try {
+            $user->setRole('customer');
+            $user->setActive(false);
+            $user->save();
+
+            $customer->setUserId((int) $user->getId());
+            $customer->setCustomerNo(self::nextCustomerNo());
+            $customer->save();
+
+            $vehicle->setCustomerId((int) $customer->getId());
+            $vehicle->save();
+
+            $connection->commit();
+        } catch (Throwable $e) {
+            $connection->rollBack();
+            // De objecten krijgen hun id niet terug als het mislukte.
+            $user->setId(null);
+            $customer->setId(null);
+            $vehicle->setId(null);
+            throw $e;
+        }
+    }
+
     // De klant die bij een login (users.id) hoort, of null als die er niet is.
     public static function findByUserId(int $userId): ?self
     {
