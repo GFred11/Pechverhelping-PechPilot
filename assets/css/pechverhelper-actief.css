@@ -276,7 +276,7 @@
             linear-gradient(var(--gray-200) 1px, transparent 1px),
             linear-gradient(90deg, var(--gray-200) 1px, transparent 1px),
             var(--gray-50);
-        background-size: 180px 180px;
+        background-size: 150px 150px;
     }
 
     .active-call-map__summary {
@@ -328,29 +328,6 @@
         align-items: flex-end;
     }
 
-    .active-call-map::before,
-    .active-call-map::after {
-        position: absolute;
-        right: 220px;
-        bottom: -120px;
-        width: 18px;
-        height: 720px;
-        background: #ffdca6;
-        content: "";
-        transform: rotate(38deg);
-        transform-origin: bottom;
-    }
-
-    .active-call-map::after {
-        right: auto;
-        left: 120px;
-        bottom: -180px;
-        width: 12px;
-        height: 520px;
-        background: #ffd230;
-        transform: rotate(-42deg);
-    }
-
     .active-call-map__route {
         position: absolute;
         background: var(--black);
@@ -358,16 +335,28 @@
 
     .active-call-map__route--vertical {
         top: 145px;
-        left: 43%;
+        left: 34%;
         width: 7px;
-        height: 340px;
+        height: 300px;
     }
 
     .active-call-map__route--horizontal {
-        bottom: 170px;
-        left: 43%;
-        width: 310px;
+        bottom: 180px;
+        left: 34%;
+        width: 280px;
         height: 7px;
+    }
+
+    .active-call-map::before {
+        position: absolute;
+        top: 310px;
+        right: 110px;
+        width: 180px;
+        height: 12px;
+        background: #ffd230;
+        content: "";
+        transform: rotate(-38deg);
+        transform-origin: right center;
     }
 
     .active-call-map__helper,
@@ -382,7 +371,7 @@
 
     .active-call-map__helper {
         top: 128px;
-        left: calc(43% - 20px);
+        left: calc(34% - 20px);
     }
 
     .active-call-map__customer {
