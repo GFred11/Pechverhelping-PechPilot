@@ -15,6 +15,7 @@ require __DIR__ . '/../includes/header.php';
 <main style="padding: var(--space-6);">
     <h1>Welkom<?= $firstName !== '' ? ', ' . htmlspecialchars($firstName, ENT_QUOTES, 'UTF-8') : '' ?></h1>
     <p>Je bent ingelogd als klant. Deze pagina wordt later uitgewerkt.</p>
+    <p><a class="btn btn--primary" href="profiel.php">Mijn profiel</a></p>
     <p><a href="../logout.php">Uitloggen</a></p>
 </main>
 </body>
