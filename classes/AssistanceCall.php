@@ -395,6 +395,85 @@ class AssistanceCall
     }
 
     /**
+     * De eerste actieve oproep van een dépanneur.
+     *
+     * @return array<string, mixed>|null
+     */
+    public static function findActiveForEmployee(int $employeeId): ?array
+    {
+        if ($employeeId < 1) {
+            throw new InvalidArgumentException('Employee id must be positive.');
+        }
+
+        $statement = Db::getConnection()->prepare(
+            'SELECT ac.id, ac.status, ac.breakdown_address, ac.problem_description,
+                ac.requested_at, ac.accepted_at,
+                TIMESTAMPDIFF(MINUTE, ac.requested_at, NOW()) AS elapsed_minutes,
+                u.first_name, u.last_name, u.phone
+            FROM assistance_call ac
+            LEFT JOIN subscription_vehicle sv ON sv.id = ac.fk_subscription_vehicle_id
+            LEFT JOIN vehicle v ON v.id = sv.fk_vehicle_id
+            LEFT JOIN customer c ON c.id = v.fk_customer_id
+            LEFT JOIN users u ON u.id = c.fk_user_id
+            WHERE ac.fk_employee_id = :employee_id
+                AND ac.status IN (:assigned_status, :en_route_status, :on_site_status)
+            ORDER BY ac.requested_at DESC
+            LIMIT 1'
+        );
+        $statement->execute([
+            ':employee_id' => $employeeId,
+            ':assigned_status' => 'assigned',
+            ':en_route_status' => 'en_route',
+            ':on_site_status' => 'on_site',
+        ]);
+        $row = $statement->fetch();
+
+        if ($row === false) {
+            return null;
+        }
+
+        return [
+            'id' => (int) $row['id'],
+            'status' => self::normalizeStoredStatus($row['status']),
+            'customerName' => trim($row['first_name'] . ' ' . $row['last_name']),
+            'phone' => $row['phone'],
+            'address' => $row['breakdown_address'],
+            'problem' => $row['problem_description'],
+            'requestedAt' => $row['requested_at'],
+            'acceptedAt' => $row['accepted_at'],
+            'elapsedMinutes' => $row['elapsed_minutes'] === null
+                ? null
+                : max(0, (int) $row['elapsed_minutes']),
+        ];
+    }
+
+    public static function setStatusForEmployee(int $callId, int $employeeId, string $status): void
+    {
+        if ($callId < 1 || $employeeId < 1) {
+            throw new InvalidArgumentException('Call and employee ids must be positive.');
+        }
+        if (!in_array($status, self::VALID_STATUSES, true)) {
+            throw new InvalidArgumentException('Invalid assistance call status.');
+        }
+
+        $statement = Db::getConnection()->prepare(
+            'UPDATE assistance_call
+            SET status = :status
+            WHERE id = :call_id
+                AND fk_employee_id = :employee_id'
+        );
+        $statement->execute([
+            ':status' => $status,
+            ':call_id' => $callId,
+            ':employee_id' => $employeeId,
+        ]);
+
+        if ($statement->rowCount() === 0) {
+            throw new OutOfRangeException('Actieve oproep niet gevonden.');
+        }
+    }
+
+    /**
      * Cijfers voor de kaarten boven de lijst met oproepen.
      *
      * @return array{active: int, today: int, completedToday: int}
