@@ -188,4 +188,146 @@
     color: var(--black);
 }
 
-/* TODO: .input, .card, .sidebar */
+/* Invoervelden – issue #8. Koppel elk label aan het veld met for en id. */
+.input-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+.input-label {
+    font-size: var(--fs-body-m);
+    font-weight: 600;
+    color: var(--black);
+}
+
+.input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--gray-500);
+    border-radius: var(--radius-s);
+    background: var(--white);
+    color: var(--black);
+    font: 400 var(--fs-body-l) / 1.5 var(--font);
+}
+
+.input::placeholder {
+    color: var(--gray-500);
+}
+
+.input:focus {
+    border-color: var(--blue-500);
+    outline: 2px solid var(--blue-500);
+    outline-offset: 2px;
+}
+
+/* Gebruik ook aria-invalid en aria-describedby bij een fout. */
+.input--error {
+    border-color: var(--red-500);
+}
+
+.input--error:focus {
+    border-color: var(--red-500);
+}
+
+.input-error {
+    margin: 0;
+    color: color-mix(in srgb, var(--red-500) 80%, var(--black));
+    font-size: var(--fs-body-m);
+}
+
+.input:disabled {
+    background: var(--gray-100);
+    color: var(--gray-500);
+    cursor: not-allowed;
+}
+
+textarea.input {
+    min-height: 96px;
+    resize: vertical;
+}
+
+/* Kaarten: de basis is wit; combineer met een kleurvariant. */
+.card {
+    padding: var(--space-4);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-l);
+    background: var(--white);
+    color: var(--black);
+}
+
+.card--dark {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+}
+
+.card--yellow {
+    background: var(--yellow-500);
+    border-color: var(--yellow-500);
+    color: var(--black);
+}
+
+/* Lijsten: links het icoon, in het midden tekst, rechts de badge. */
+.component-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.list-item:last-child {
+    border-bottom: 0;
+}
+
+.list-item__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    background: var(--gray-100);
+    color: var(--black);
+}
+
+.list-item__icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.list-item__content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.list-item__title {
+    margin: 0;
+    font-size: var(--fs-body-m);
+    font-weight: 700;
+}
+
+.list-item__description {
+    margin: 0;
+    color: var(--gray-500);
+    font-size: var(--fs-caption);
+}
+
+.list-item > .badge {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* TODO: .sidebar */

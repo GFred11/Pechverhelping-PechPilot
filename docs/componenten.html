@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PechPilot – Knoppen en badges</title>
+    <title>PechPilot – Componenten</title>
     <link rel="stylesheet" href="../assets/css/variables.css">
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="../assets/css/components.css">
@@ -21,13 +21,16 @@
         .variant { margin-top: var(--space-5); }
         code { overflow-wrap: anywhere; font-size: var(--fs-body-m); }
         p { color: var(--gray-700); }
+        @media (max-width: 480px) {
+            main, section { padding: var(--space-3); }
+        }
     </style>
 </head>
 <body>
     <main>
         <header>
             <h1>PechPilot – Componenten</h1>
-            <p>Herbruikbare knoppen en statusbadges. Beweeg met je muis over de knoppen of gebruik Tab om de focusring te testen.</p>
+            <p>Herbruikbare knoppen, statusbadges, invoervelden, kaarten en lijsten. Gebruik Tab om de focusring van knoppen en velden te testen.</p>
         </header>
         <section aria-labelledby="knoppen">
             <h2 id="knoppen">Knoppen</h2>
@@ -77,6 +80,70 @@
             <div class="voorbeeld"><span class="badge badge--afgerond">Afgerond</span><code>badge badge--afgerond</code></div>
             <div class="voorbeeld"><span class="badge badge--geannuleerd">Geannuleerd</span><code>badge badge--geannuleerd</code></div>
             <div class="voorbeeld"><span class="badge badge--neutraal">Neutraal</span><code>badge badge--neutraal</code></div>
+        </section>
+        <section aria-labelledby="inputs">
+            <h2 id="inputs">Invoervelden</h2>
+            <p>Gebruik <code>.input-field</code> voor het label en veld. Klik in een veld of gebruik Tab om de focus te testen.</p>
+            <div class="input-field variant">
+                <label class="input-label" for="voorbeeld-naam">Naam</label>
+                <input class="input" id="voorbeeld-naam" type="text" placeholder="Voornaam en achternaam">
+                <code>input</code>
+            </div>
+            <div class="input-field variant">
+                <label class="input-label" for="voorbeeld-email">E-mailadres</label>
+                <input class="input input--error" id="voorbeeld-email" type="email" value="jasper@" aria-invalid="true" aria-describedby="email-fout">
+                <div class="input-error" id="email-fout">Vul een geldig e-mailadres in.</div>
+                <code>input input--error</code>
+            </div>
+            <div class="input-field variant">
+                <label class="input-label" for="voorbeeld-opmerking">Opmerking</label>
+                <textarea class="input" id="voorbeeld-opmerking" placeholder="Beschrijf je probleem"></textarea>
+            </div>
+        </section>
+        <section aria-labelledby="kaarten">
+            <h2 id="kaarten">Kaarten</h2>
+            <p>Gebruik <code>.card</code> als basis en voeg eventueel een kleurvariant toe.</p>
+            <div class="card variant">
+                <h3>Mijn voertuigen</h3>
+                <div>Bekijk de gegevens van je voertuigen.</div>
+            </div>
+            <code>card</code>
+            <div class="card card--dark variant">
+                <h3>Jaarabonnement</h3>
+                <div>Je bent beschermd met PechPilot.</div>
+            </div>
+            <code>card card--dark</code>
+            <div class="card card--yellow variant">
+                <h3>Pech? Wij helpen!</h3>
+                <div>Meld je pech en volg de status van je oproep.</div>
+            </div>
+            <code>card card--yellow</code>
+        </section>
+        <section aria-labelledby="lijsten">
+            <h2 id="lijsten">Lijstitems</h2>
+            <p>Combineer <code>.component-list</code> en <code>.list-item</code> met de badges uit issue #7.</p>
+            <ul class="component-list card variant" role="list">
+                <li class="list-item">
+                    <span class="list-item__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </span>
+                    <div class="list-item__content">
+                        <div class="list-item__title">Platte band</div>
+                        <div class="list-item__description">Mechelen · Vandaag</div>
+                    </div>
+                    <span class="badge badge--nieuw">Nieuw</span>
+                </li>
+                <li class="list-item">
+                    <span class="list-item__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+                    </span>
+                    <div class="list-item__content">
+                        <div class="list-item__title">Startproblemen</div>
+                        <div class="list-item__description">Antwerpen · Gisteren</div>
+                    </div>
+                    <span class="badge badge--afgerond">Afgerond</span>
+                </li>
+            </ul>
         </section>
     </main>
 </body>
