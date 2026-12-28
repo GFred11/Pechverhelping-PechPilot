@@ -271,12 +271,50 @@
     }
 
     .assigned-calls-notice__toggle {
+        position: relative;
         width: 36px;
         height: 20px;
+        flex: none;
+        padding: 0;
+        border: 2px solid var(--gray-300);
         border-radius: var(--radius-pill);
+        background: var(--gray-300);
+        cursor: pointer;
+    }
+
+    .assigned-calls-notice__toggle::before {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--white);
+        content: "";
+        transition: transform 150ms ease;
+    }
+
+    .assigned-calls-notice__toggle--active {
+        border-color: var(--yellow-500);
         background: var(--yellow-500);
-        box-shadow: inset 18px 0 0 #101728;
-        border: 2px solid var(--yellow-500);
+    }
+
+    .assigned-calls-notice__toggle--active::before {
+        transform: translateX(16px);
+    }
+
+    .assigned-calls-notice__toggle:disabled {
+        cursor: wait;
+        opacity: 0.65;
+    }
+
+    .assigned-calls-page__availability-error {
+        margin: var(--space-2) auto 0;
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-s);
+        background: var(--red-100);
+        color: var(--red-500);
+        font-size: var(--fs-caption);
     }
 
     .assigned-calls-map {
@@ -427,6 +465,34 @@
     .assigned-calls-map,
     .assigned-calls-section {
         display: none;
+    }
+
+    .assigned-calls-notice {
+        display: flex;
+        width: 100%;
+        min-height: 68px;
+        align-items: center;
+        justify-content: space-between;
+        margin: var(--space-4) 0;
+        padding: var(--space-3) var(--space-4);
+        border-radius: var(--radius-l);
+        background: #101728;
+        color: var(--white);
+    }
+
+    .assigned-calls-notice strong,
+    .assigned-calls-notice small {
+        display: block;
+    }
+
+    .assigned-calls-notice strong {
+        font-size: var(--fs-body-m);
+    }
+
+    .assigned-calls-notice small {
+        margin-top: 2px;
+        color: #b5bac5;
+        font-size: var(--fs-caption);
     }
 
     .assigned-calls-page__error,

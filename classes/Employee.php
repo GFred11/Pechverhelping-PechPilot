@@ -127,4 +127,31 @@ class Employee
 
         return $employeeId === false ? null : (int) $employeeId;
     }
+
+    public static function findByUserId(int $userId): ?self
+    {
+        if ($userId < 1) {
+            throw new InvalidArgumentException('User id must be positive.');
+        }
+
+        $statement = Db::getConnection()->prepare(
+            'SELECT id, fk_user_id, employee_no, is_available
+            FROM employee
+            WHERE fk_user_id = :user_id
+            LIMIT 1'
+        );
+        $statement->execute([':user_id' => $userId]);
+        $row = $statement->fetch();
+
+        if ($row === false) {
+            return null;
+        }
+
+        return new self(
+            (int) $row['id'],
+            $row['fk_user_id'] === null ? null : (int) $row['fk_user_id'],
+            $row['employee_no'],
+            (bool) $row['is_available']
+        );
+    }
 }
