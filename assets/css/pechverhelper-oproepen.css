@@ -216,13 +216,13 @@
         max-width: none;
         min-height: 100vh;
         margin: 0 0 0 220px;
-        padding: 32px max(24px, calc((100% - 760px) / 2));
+        padding: 32px max(48px, calc((100% - 920px) / 2));
         overflow-y: auto;
         background: var(--gray-100);
     }
 
     .assigned-calls-page__header {
-        max-width: 520px;
+        max-width: 680px;
         margin: 0 auto 18px;
     }
 
@@ -282,8 +282,8 @@
     .assigned-calls-map {
         position: relative;
         display: block;
-        height: 150px;
-        max-width: 520px;
+        height: 190px;
+        max-width: 680px;
         margin: 0 auto 12px;
         overflow: hidden;
     }
@@ -298,14 +298,14 @@
     .assigned-calls-map__road--one {
         top: 92px;
         left: 40px;
-        width: 440px;
+        width: 600px;
         transform: rotate(-19deg);
     }
 
     .assigned-calls-map__road--two {
         top: 20px;
-        left: 140px;
-        width: 260px;
+        left: 180px;
+        width: 320px;
         background: #dfe3e8;
         transform: rotate(90deg);
     }
@@ -319,16 +319,16 @@
         background: var(--yellow-500);
     }
 
-    .assigned-calls-map__point--one { top: 54px; left: 145px; }
-    .assigned-calls-map__point--center { top: 82px; left: 260px; box-shadow: 0 0 0 8px rgba(17,17,17,.12); }
-    .assigned-calls-map__point--two { top: 108px; left: 310px; }
-    .assigned-calls-map__point--three { top: 74px; left: 360px; }
+    .assigned-calls-map__point--one { top: 54px; left: 200px; }
+    .assigned-calls-map__point--center { top: 82px; left: 340px; box-shadow: 0 0 0 8px rgba(17,17,17,.12); }
+    .assigned-calls-map__point--two { top: 108px; left: 410px; }
+    .assigned-calls-map__point--three { top: 74px; left: 470px; }
 
     .assigned-calls-section {
         display: grid;
         grid-template-columns: 1fr auto;
         align-items: center;
-        max-width: 520px;
+        max-width: 680px;
         margin: 0 auto var(--space-2);
     }
 
@@ -344,7 +344,7 @@
 
     .assigned-calls-page__error,
     .assigned-calls-page__list {
-        max-width: 520px;
+        max-width: 680px;
         margin-right: auto;
         margin-left: auto;
     }
@@ -354,8 +354,8 @@
     }
 
     .assigned-call-card {
-        min-height: 100px;
-        padding: 14px 18px;
+        min-height: 118px;
+        padding: 18px 22px;
         border: 1px solid var(--gray-300);
         border-radius: 12px;
         box-shadow: 0 2px 8px rgba(17,17,17,.04);
