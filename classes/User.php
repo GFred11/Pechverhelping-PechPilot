@@ -111,6 +111,52 @@ class User
         return password_verify($password, $this->passwordHash);
     }
 
+    // Op welke startpagina komt deze gebruiker na het inloggen? null = rol zonder eigen pagina.
+    public function getStartPage(): ?string
+    {
+        return self::startPageForRole($this->role);
+    }
+
+    private static function startPageForRole(string $role): ?string
+    {
+        return match ($role) {
+            'admin' => 'admin/',
+            'customer' => 'klant/',
+            'employee' => 'pechverhelper/',
+            default => null,
+        };
+    }
+
+    // Is de ingelogde gebruiker (uit de sessie) een van deze rollen?
+    // Voorbeeld: User::hasRole('admin') of User::hasRole('admin', 'employee')
+    public static function hasRole(string ...$roles): bool
+    {
+        return isset($_SESSION['user_id'], $_SESSION['role'])
+            && in_array($_SESSION['role'], $roles, true);
+    }
+
+    // Zet dit bovenaan elke beschermde pagina, bv. User::requireRole('admin');
+    // - niet ingelogd → naar login.php
+    // - ingelogd met een andere rol → naar je eigen startpagina
+    // De paden beginnen met ../ omdat de pagina's in een map staan (admin/, klant/, pechverhelper/).
+    // In ajax/ gebruik je hasRole() en geef je een JSON-fout terug, geen doorverwijzing.
+    public static function requireRole(string ...$roles): void
+    {
+        // Beschermde pagina's niet bewaren in de browser: zo toont de terugknop ze niet meer na het uitloggen.
+        header('Cache-Control: no-store');
+
+        if (self::hasRole(...$roles)) {
+            return;
+        }
+
+        $startPage = isset($_SESSION['user_id'], $_SESSION['role'])
+            ? self::startPageForRole((string) $_SESSION['role'])
+            : null;
+
+        header('Location: ../' . ($startPage ?? 'login.php'));
+        exit;
+    }
+
     // static: je roept dit op met User::findByEmail(), zonder eerst een object te hebben.
     // Logisch, want bij het inloggen weet je nog niet wie de gebruiker is.
     // Geeft een User-object terug, of null als het e-mailadres niet bestaat.
