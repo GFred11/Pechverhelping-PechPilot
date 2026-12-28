@@ -206,6 +206,68 @@ class Customer
         }
     }
 
+    // Een klant activeren (issue #19): de login wordt actief, de klant krijgt een jaarabonnement
+    // en een factuur van €200 + 21% btw = €242 (per voertuig). Alles in één transactie.
+    // $paymentReceived: de admin vinkte "Betaling ontvangen" aan (nu altijd zo; zonder betaling
+    // komt er later misschien een open factuur).
+    // Geeft het abonnement en de factuur terug: ['subscription' => ..., 'invoice' => ...]
+    public static function activate(int $customerId, bool $paymentReceived): array
+    {
+        $customer = self::findById($customerId);
+        if ($customer === null || $customer->getUserId() === null) {
+            throw new OutOfRangeException('Klant niet gevonden.');
+        }
+        $user = User::findById($customer->getUserId());
+        if ($user === null || $user->getRole() !== 'customer') {
+            throw new OutOfRangeException('Klant niet gevonden.');
+        }
+
+        $vehicles = Vehicle::findByCustomer($customerId);
+        if ($vehicles === []) {
+            throw new DomainException('Deze klant heeft nog geen voertuig.');
+        }
+
+        $connection = Db::getConnection();
+        $connection->beginTransaction();
+
+        try {
+            // Eerst de klant actief zetten: lukt dat niet, dan was hij al actief (of klikte iemand dubbel).
+            if (!User::activateById((int) $user->getId())) {
+                throw new DomainException('Deze klant is al actief.');
+            }
+
+            $subscription = Subscription::startForCustomer($customerId, $vehicles, $paymentReceived);
+
+            $invoice = Invoice::createForSubscription(
+                $customerId,
+                (int) $subscription->getId(),
+                'Jaarabonnement pechverhelping',
+                count($vehicles),
+                Subscription::PRICE_EXCL_VAT,
+                Subscription::VAT_RATE,
+                $paymentReceived
+            );
+
+            $connection->commit();
+        } catch (Throwable $e) {
+            $connection->rollBack();
+            throw $e;
+        }
+
+        return ['subscription' => $subscription, 'invoice' => $invoice];
+    }
+
+    // Een klant opzoeken met zijn eigen id (customer.id), of null.
+    public static function findById(int $id): ?self
+    {
+        $statement = Db::getConnection()->prepare('SELECT fk_user_id FROM customer WHERE id = :id');
+        $statement->bindValue(':id', $id);
+        $statement->execute();
+        $userId = $statement->fetchColumn();
+
+        return $userId === false || $userId === null ? null : self::findByUserId((int) $userId);
+    }
+
     // De klant die bij een login (users.id) hoort, of null als die er niet is.
     public static function findByUserId(int $userId): ?self
     {

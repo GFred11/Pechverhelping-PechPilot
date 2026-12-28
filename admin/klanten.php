@@ -5,7 +5,14 @@ require_once __DIR__ . '/../bootstrap.php';
 require_once __DIR__ . '/../includes/admin-helpers.php';
 
 // Admin: klantenoverzicht met zoeken (issue #36). Design: Figma A2 · Klanten.
+// Klant activeren met de knop "Activeren" + venster (issue #19, Figma A7): zie includes/klant-activeren-dialog.php.
 User::requireRole('admin');
+
+// De factuur bij activeren: €200 per voertuig + 21% btw (berekend in PHP), bv. €200,00 + €42,00 = €242,00.
+function money(float $amount): string
+{
+    return '€' . number_format($amount, 2, ',', '.');
+}
 
 $rows = [];
 $active = 0;
@@ -30,14 +37,34 @@ foreach (Overview::customers() as $customer) {
     $overLimit += $calls > $included ? 1 : 0;
     $openTotal += $open;
 
-    $rows[] = ['tab' => $key, 'cells' => [
+    // Activeren kan voor een klant die nog niet actief is en minstens één voertuig heeft.
+    $vehicleCount = (int) $customer['vehicle_count'];
+    $canActivate = (int) $customer['is_active'] !== 1 && $vehicleCount > 0;
+    $actionCell = ['text' => '', 'key' => 'action'];
+    if ($canActivate) {
+        $exclVat = Subscription::priceForVehicles($vehicleCount);
+        $vat = Invoice::calculateVat($exclVat, Subscription::VAT_RATE);
+        $actionCell['button'] = ['label' => 'Activeren', 'data' => [
+            'activate' => (int) $customer['customer_id'],
+            'name' => trim($customer['first_name'] . ' ' . $customer['last_name']),
+            'first-name' => (string) $customer['first_name'],
+            'excl' => money($exclVat),
+            'vat' => money($vat),
+            'total' => money($exclVat + $vat),
+        ]];
+    } elseif ((int) $customer['is_active'] !== 1) {
+        $actionCell['text'] = 'Eerst een voertuig';
+    }
+
+    $rows[] = ['tab' => $key, 'class' => $canActivate ? 'row--inactive' : null, 'cells' => [
         ['text' => trim($customer['first_name'] . ' ' . $customer['last_name']), 'sub' => (string) $customer['email']],
         ['text' => (string) ($customer['customer_no'] ?? '—')],
         ['text' => (string) ($customer['vehicles'] ?? '—')],
-        ['text' => $label, 'tone' => $tone],
-        ['text' => shortDate($customer['end_date'])],
+        ['text' => $label, 'tone' => $tone, 'key' => 'status'],
+        ['text' => shortDate($customer['end_date']), 'key' => 'end'],
         ['text' => $calls . ' / ' . $included],
-        ['text' => euro($open)],
+        ['text' => euro($open), 'key' => 'open'],
+        $actionCell,
     ]];
 }
 
@@ -53,6 +80,7 @@ $stats = [
     ['Openstaande facturen', euro($openTotal), 'incl. btw', 'kpi-omzet'],
 ];
 $tabs = ['alle' => 'Alle', 'actief' => 'Actief', 'inactief' => 'Niet actief', 'opgezegd' => 'Opgezegd', 'verlopen' => 'Verlopen'];
-$columns = ['Klant', 'Klantnr.', 'Voertuig', 'Abonnement', 'Geldig tot', 'Oproepen', 'Openstaand'];
+$columns = ['Klant', 'Klantnr.', 'Voertuig', 'Abonnement', 'Geldig tot', 'Oproepen', 'Openstaand', ''];
+$afterList = __DIR__ . '/../includes/klant-activeren-dialog.php';
 
 require __DIR__ . '/../includes/admin-list.php';

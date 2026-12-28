@@ -1,0 +1,152 @@
+/* Klant activeren (issue #19): venster Figma A7 boven de klantenlijst (A2) + de rij van een niet-actieve klant.
+   Enkel variabelen uit variables.css. De knoppen komen uit components.css. */
+
+/* Rij van een klant die nog niet actief is (Figma A2: gele achtergrond) */
+.row--inactive td {
+    background: var(--yellow-100);
+}
+
+.activate-message {
+    margin: 0 0 var(--space-4);
+    padding: 14px var(--space-4);
+    border-radius: var(--radius-m);
+    background: var(--green-100);
+    font-size: var(--fs-body-m);
+}
+
+/* ---------- A7 · Venster "Klant activeren" ---------- */
+.activate {
+    width: min(540px, calc(100% - 2 * var(--space-4)));
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: var(--white);
+    color: var(--black);
+    box-shadow: var(--shadow-card);
+}
+
+/* De donkere laag achter het venster */
+.activate::backdrop {
+    background: color-mix(in srgb, var(--black) 45%, transparent);
+}
+
+.activate__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: var(--space-8) var(--space-8) 28px;
+}
+
+.activate__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-pill);
+    background: var(--yellow-500);
+}
+
+.activate__icon svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: var(--black);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.activate h2 {
+    font-size: var(--fs-h2);
+}
+
+.activate__intro {
+    margin: 6px 0 0;
+    font-size: var(--fs-body-m);
+    color: var(--gray-500);
+}
+
+.activate__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: var(--space-4) 18px;
+    border-radius: var(--radius-m);
+    background: var(--gray-50);
+    font-size: var(--fs-body-m);
+}
+
+.activate__summary div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.activate__summary dt {
+    color: var(--gray-500);
+}
+
+.activate__summary dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+.activate__total {
+    padding-top: 10px;
+    border-top: 1px solid var(--gray-200);
+}
+
+.activate__total dt,
+.activate__total dd {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    color: var(--black);
+}
+
+.activate__check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--fs-body-m);
+    cursor: pointer;
+}
+
+.activate__check input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--yellow-500);
+}
+
+.activate__error {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-s);
+    background: var(--red-100);
+    font-size: var(--fs-body-m);
+    font-weight: 600;
+    color: var(--red-500);
+}
+
+.activate__buttons {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.activate__confirm {
+    flex: 1;
+}
+
+.activate__confirm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+    .activate__form {
+        padding: var(--space-6);
+    }
+}

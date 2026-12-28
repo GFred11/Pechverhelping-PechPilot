@@ -237,6 +237,31 @@ class User
         return self::findByEmail($email) !== null;
     }
 
+    // Zet een niet-actieve gebruiker op actief (issue #19). Geeft false als hij al actief was.
+    // "WHERE ... is_active = 0" maakt dit veilig bij een dubbelklik: komen er twee verzoeken tegelijk,
+    // dan wacht het tweede tot het eerste klaar is en past het daarna 0 rijen aan.
+    public static function activateById(int $id): bool
+    {
+        $statement = Db::getConnection()->prepare(
+            'UPDATE users SET is_active = 1 WHERE id = :id AND (is_active = 0 OR is_active IS NULL)'
+        );
+        $statement->bindValue(':id', $id);
+        $statement->execute();
+
+        return $statement->rowCount() === 1;
+    }
+
+    // Een gebruiker opzoeken met zijn id, of null.
+    public static function findById(int $id): ?self
+    {
+        $statement = Db::getConnection()->prepare('SELECT email FROM users WHERE id = :id');
+        $statement->bindValue(':id', $id);
+        $statement->execute();
+        $email = $statement->fetchColumn();
+
+        return $email === false ? null : self::findByEmail((string) $email);
+    }
+
     // static: je roept dit op met User::findByEmail(), zonder eerst een object te hebben.
     // Logisch, want bij het inloggen weet je nog niet wie de gebruiker is.
     // Geeft een User-object terug, of null als het e-mailadres niet bestaat.

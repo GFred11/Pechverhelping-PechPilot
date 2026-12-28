@@ -6,6 +6,9 @@
 // Dit start de sessie, laadt de config en laadt klassen automatisch:
 // `new User()` zoekt vanzelf classes/User.php.
 
+// Alle datums en tijden in Belgische tijd (anders rekent PHP soms in UTC, een uur verschil).
+date_default_timezone_set('Europe/Brussels');
+
 session_start();
 
 $configFile = __DIR__ . '/includes/config.php';
