@@ -246,13 +246,13 @@ $invoiceExamples = [
           </a>
         </li>
         <li>
-          <button class="nav-item" type="button" popovertarget="profile">
+          <a class="nav-item" href="klant/profiel.php<?= DemoCustomerProfile::isLocalRequest() ? '?demo=1' : '' ?>">
             <span class="nav-icon"
               ><svg class="icon" aria-hidden="true">
                 <use href="#icon-profile"></use></svg
             ></span>
             Profiel
-          </button>
+          </a>
         </li>
       </ul>
     </nav>
@@ -275,7 +275,7 @@ $invoiceExamples = [
       </button>
     </section>
 
-    <dialog class="panel report-panel" id="report" aria-labelledby="report-title">
+    <dialog class="panel report-panel" id="report" aria-labelledby="report-title"<?= ($_GET['actie'] ?? '') === 'pech' ? ' open' : '' ?>>
       <header class="report-header">
         <span class="round-icon report-icon" aria-hidden="true">
           <svg class="icon"><use href="#icon-warning"></use></svg>
@@ -320,17 +320,5 @@ $invoiceExamples = [
       </form>
     </dialog>
 
-    <section class="panel" id="profile" popover aria-labelledby="profile-title">
-      <h2 id="profile-title">Profiel</h2>
-      <p>Je bent aangemeld als Lotte Janssens in deze demo.</p>
-      <button
-        class="close-panel"
-        type="button"
-        popovertarget="profile"
-        popovertargetaction="hide"
-      >
-        Sluiten
-      </button>
-    </section>
   </body>
 </html>
