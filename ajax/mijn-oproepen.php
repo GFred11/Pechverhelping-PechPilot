@@ -6,6 +6,13 @@ require_once __DIR__ . '/../bootstrap.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
+// Alleen een ingelogde dépanneur mag deze gegevens opvragen.
+if (!User::hasRole('employee')) {
+    http_response_code(isset($_SESSION['user_id']) ? 403 : 401);
+    echo json_encode(['error' => 'Geen toegang.']);
+    exit;
+}
+
 try {
     $employeeId = null;
 
