@@ -212,6 +212,7 @@
     }
 
     .assigned-calls-page {
+        width: auto;
         max-width: none;
         min-height: 100vh;
         margin: 0 0 0 220px;
@@ -429,6 +430,7 @@
     }
 
     .assigned-calls-page {
+        width: 100%;
         max-width: 430px;
         min-height: calc(100vh - 64px);
         margin: 0 auto;
@@ -525,4 +527,17 @@
         height: 44px;
         min-width: 88px;
     }
+}
+
+/* "Bekijk" en de profielkaart onderaan de zijbalk zijn links. */
+.assigned-call-card__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.assigned-calls-sidebar__profile {
+    color: var(--white);
+    text-decoration: none;
 }
