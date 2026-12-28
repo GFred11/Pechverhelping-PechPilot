@@ -157,7 +157,7 @@ class User
     {
         return match ($role) {
             'admin' => 'admin/',
-            'customer' => 'klant/',
+            'customer' => 'index.php',
             'employee' => 'pechverhelper/',
             default => null,
         };
