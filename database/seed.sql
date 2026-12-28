@@ -76,4 +76,26 @@ VALUES
   (7, 4, 1, 'solved', DATE_ADD(@year_start, INTERVAL 6 DAY), DATE_ADD(@year_start, INTERVAL 6 DAY) + INTERVAL 1 HOUR, DATE_ADD(@year_start, INTERVAL 6 DAY) + INTERVAL 2 HOUR,
    'Parklaan 14, Gent', 'Motor start niet', 3, 0.00, 'repaired'),
   (8, 4, NULL, 'open', DATE_ADD(@year_start, INTERVAL 7 DAY), NULL, NULL,
-   'Parklaan 14, Gent', 'Pech met de versnellingsbak', 4, 80.00, 'none');
+   'Parklaan 14, Gent', 'Pech met de versnellingsbak', 4, 80.00, 'none'),
+  (9, 2, 1, 'assigned', DATE_SUB(NOW(), INTERVAL 42 MINUTE), NULL, NULL,
+   'Stationsstraat 21, Mechelen', 'Lege batterij', 1, 0.00, 'none'),
+  (10, 3, 1, 'assigned', DATE_SUB(NOW(), INTERVAL 95 MINUTE), NULL, NULL,
+   'Schoolstraat 8, Leuven', 'Lekke band', 2, 0.00, 'none');
+
+-- Werknemer-accounts voor elk teamlid (wachtwoord voor allemaal: 123456).
+-- Heb je de database al geïmporteerd? Voer dan enkel dit blok uit in phpMyAdmin (tabblad SQL).
+INSERT INTO `users`
+  (`id`, `email`, `password_hash`, `role`, `first_name`, `last_name`, `phone`, `is_active`, `created_at`)
+VALUES
+  (9, 'gfred11@gmail.com', '$2y$10$zEzGYS0i6lJThQG1Yp3I9ObQGI6yXIfF4ERQCZwX94Y9Wpa4S5uqO', 'employee', 'Godfred', 'PechPilot', '0470000009', 1, NOW()),
+  (10, 'jaspxr07@gmail.com', '$2y$10$00qKpUw9.KVsXri2BwtA4O1iUHBHzV8vgKmWGSXCu/mynSnHwP8Ju', 'employee', 'Jasper', 'PechPilot', '0470000010', 1, NOW()),
+  (11, 'victorcoremans@gmail.com', '$2y$10$h.P1cLOHPQTyowCNwdFo7.3RdS6sZHjkYlmHgsDYGwGPHUZqSCiM.', 'employee', 'Victor', 'PechPilot', '0470000011', 1, NOW()),
+  (12, 'angelocrvll@gmail.com', '$2y$10$Rmqp..HYw2PTlPHRAUT4XuNhkjOb/p.j3HL8rLx.T7mb/AC/o3qQK', 'employee', 'Angelo', 'PechPilot', '0470000012', 1, NOW());
+
+INSERT INTO `employee`
+  (`id`, `fk_user_id`, `employee_no`, `is_available`)
+VALUES
+  (3, 9, 'DP-003', 1),
+  (4, 10, 'DP-004', 1),
+  (5, 11, 'DP-005', 1),
+  (6, 12, 'DP-006', 1);

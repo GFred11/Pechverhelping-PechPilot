@@ -8,7 +8,7 @@
 | id | int(11) | NO | PK | auto_increment |  |
 | fk_subscription_vehicle_id | int(11) | YES | index | NULL | subscription_vehicle.id |
 | fk_employee_id | int(11) | YES | index | NULL | employee.id |
-| status | enum('accepted','solved','cancelled','open') | YES |  | 'open' |  |
+| status | enum('requested','assigned','en_route','on_site','completed','cancelled','accepted','solved','open') | YES |  | 'requested' |  |
 | requested_at | datetime | YES |  | NULL |  |
 | accepted_at | datetime | YES |  | NULL |  |
 | completed_at | datetime | YES |  | NULL |  |
@@ -22,6 +22,8 @@
 | resolution_type | enum('repaired','towed','none') | YES |  | 'none' |  |
 | tow_destination | varchar(255) | YES |  | NULL |  |
 | resolution_notes | varchar(255) | YES |  | NULL |  |
+
+`open`, `accepted` en `solved` blijven toegestaan voor bestaande data; `AssistanceCall` leest die als respectievelijk `requested`, `assigned` en `completed`.
 
 ## categories
 

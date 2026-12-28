@@ -1,0 +1,272 @@
+/* Loginscherm (issue #50) – Figma L1/L2 (gsm), L3/L4 (desktop), L5 (account niet actief).
+   Enkel variabelen uit variables.css, geen losse hex-kleuren. */
+
+.login {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* ---------- Merkpaneel (enkel desktop) ---------- */
+.login__brand {
+    display: none;
+}
+
+/* ---------- Formulierkant ---------- */
+.login__panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: 390px;
+    margin: 0 auto;
+    padding: var(--space-6);
+}
+
+.login__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--black);
+}
+
+.login__logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--yellow-500);
+}
+
+.login__logo-icon svg,
+.login__alert-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.login__logo-icon svg {
+    stroke: var(--black);
+}
+
+.login__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.login__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.login__subtitle {
+    margin: 0;
+    color: var(--gray-500);
+}
+
+/* Schakelaar Klant | Werknemer */
+.login__tabs {
+    display: flex;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border-radius: var(--radius-m);
+    background: var(--gray-100);
+}
+
+.login__tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: var(--fs-body-m);
+    color: var(--gray-500);
+    text-decoration: none;
+}
+
+.login__tab--active {
+    border-color: var(--gray-200);
+    background: var(--white);
+    font-weight: 600;
+    color: var(--black);
+}
+
+/* Rode melding: fout wachtwoord of account niet actief (L5) */
+.login__alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 14px var(--space-4);
+    border-radius: var(--radius-m);
+    background: var(--red-100);
+    font-size: var(--fs-body-m);
+    line-height: 20px;
+    color: var(--black);
+}
+
+.login__alert-icon {
+    flex-shrink: 0;
+    color: var(--red-500);
+}
+
+/* Invoerveld (label + input) */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.field__label {
+    font-size: var(--fs-body-m);
+    font-weight: 600;
+}
+
+.field__input {
+    height: 52px;
+    padding: 0 var(--space-4);
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius-s);
+    background: var(--white);
+    font: 400 var(--fs-body-l) / 24px var(--font);
+    color: var(--black);
+}
+
+.field__input::placeholder {
+    color: var(--gray-500);
+}
+
+.field__input:focus {
+    outline: 2px solid var(--yellow-500);
+    outline-offset: 1px;
+    border-color: var(--black);
+}
+
+.login__link {
+    font-size: var(--fs-body-m);
+    font-weight: 600;
+    color: var(--black);
+    text-decoration: none;
+}
+
+.login__link:hover {
+    text-decoration: underline;
+}
+
+.login__forgot {
+    align-self: flex-end;
+}
+
+.login__submit {
+    width: 100%;
+}
+
+.login__extra {
+    margin: 0;
+    text-align: center;
+    font-size: var(--fs-body-m);
+    color: var(--gray-500);
+}
+
+.login__extra .login__link {
+    margin-left: 6px;
+}
+
+/* Infokader op het werknemerstabblad (L2) */
+.login__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3) 14px;
+    border-radius: var(--radius-s);
+    background: var(--yellow-100);
+    font-size: var(--fs-body-m);
+    line-height: 20px;
+    color: var(--gray-700);
+}
+
+.login__info strong {
+    font-weight: 600;
+    color: var(--black);
+}
+
+/* ---------- Desktop (L3/L4) ---------- */
+@media (min-width: 1024px) {
+    .login__brand {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 640px;
+        flex-shrink: 0;
+        padding: 64px;
+        background: var(--black);
+    }
+
+    .login__logo--dark {
+        align-self: flex-start;
+        padding: var(--space-2);
+        border-radius: var(--radius-s);
+        background: var(--black);
+        color: var(--white);
+    }
+
+    .login__pitch {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-5);
+    }
+
+    .login__pitch-title {
+        margin: 0;
+        font-size: var(--fs-display);
+        font-weight: 800;
+        line-height: 46px;
+        letter-spacing: -0.02em;
+        color: var(--white);
+    }
+
+    .login__pitch-text {
+        margin: 0;
+        color: var(--gray-300);
+    }
+
+    .login__panel {
+        max-width: none;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-10);
+    }
+
+    .login__logo--mobile {
+        display: none;
+    }
+
+    .login__form {
+        width: 480px;
+        padding: var(--space-10);
+        border: 1px solid var(--gray-200);
+        border-radius: 24px;
+        background: var(--white);
+    }
+}
+
+/* De SVG met de iconen (symbolen) zelf niet tonen: een SVG is anders standaard 300x150 px groot. */
+.login__icons {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}

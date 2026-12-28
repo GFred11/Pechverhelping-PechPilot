@@ -24,6 +24,10 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 | Klant (3 oproepen) | klant3@pechpilot.test | Klant3 |
 | Klant (4 oproepen) | klant4@pechpilot.test | Klant4 |
 | Klant (niet geactiveerd) | inactief@pechpilot.test | Inactief |
+| Werknemer (Godfred) | gfred11@gmail.com | 123456 |
+| Werknemer (Jasper) | jaspxr07@gmail.com | 123456 |
+| Werknemer (Victor) | victorcoremans@gmail.com | 123456 |
+| Werknemer (Angelo) | angelocrvll@gmail.com | 123456 |
 
 ## Bedrijfsregels
 
@@ -63,7 +67,7 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 1. Installeer **XAMPP**, **Laragon** of **MAMP**.
 2. Clone deze repo in de `htdocs`- of `www`-map (zie `docs/WERKWIJZE.md`).
 3. Kopieer `includes/config.example.php` naar `includes/config.php` en vul je databasegegevens in.
-4. Importeer `database/schema.sql` en daarna `database/seed.sql` via phpMyAdmin.
+4. Importeer `database/schema.sql` en daarna `database/seed.sql` via phpMyAdmin. Het schema verwijdert geen bestaande tabellen; importeer de testdata uit `seed.sql` slechts één keer in een lege database.
 5. Surf naar `http://localhost/Pechverhelping-PechPilot/`.
 
 ## Team
