@@ -1,0 +1,304 @@
+.active-call-page {
+    min-height: 100vh;
+    background: var(--gray-100);
+}
+
+.active-call-sidebar {
+    display: none;
+}
+
+.active-call-content {
+    position: relative;
+    z-index: 3;
+    padding: var(--space-6) var(--space-5) 96px;
+}
+
+.active-call-card {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    padding: var(--space-5);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-l);
+    background: var(--white);
+}
+
+.active-call-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.active-call-card__status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--blue-100);
+    color: var(--blue-500);
+    font-size: var(--fs-caption);
+}
+
+.active-call-card__icon {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--yellow-100);
+    cursor: pointer;
+}
+
+.active-call-card__customer {
+    margin-top: var(--space-4);
+    font-size: var(--fs-h2);
+}
+
+.active-call-card__details,
+.active-call-card__elapsed {
+    color: var(--gray-500);
+    font-size: var(--fs-body-m);
+}
+
+.active-call-card__progress {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: var(--space-5) 0 var(--space-3);
+    padding-top: 10px;
+    border-top: 4px solid var(--gray-200);
+}
+
+.active-call-card__step {
+    position: relative;
+    color: var(--gray-500);
+    font-size: var(--fs-caption);
+}
+
+.active-call-card__step::before {
+    position: absolute;
+    top: -13px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gray-300);
+    content: "";
+}
+
+.active-call-card__step--done::before,
+.active-call-card__step--active::before {
+    background: var(--yellow-500);
+}
+
+.active-call-card__button {
+    width: 100%;
+    height: 56px;
+    border: 0;
+    border-radius: var(--radius-m);
+    background: var(--yellow-500);
+    color: var(--black);
+    font: 700 var(--fs-body-l) / 1 var(--font);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.active-call-card__elapsed {
+    margin: var(--space-2) 0 var(--space-4);
+}
+
+.active-call-empty,
+.active-call-content__loading,
+.active-call-content__error {
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+.active-call-empty {
+    padding: var(--space-6);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-l);
+    background: var(--white);
+    text-align: center;
+}
+
+.active-call-empty p {
+    color: var(--gray-500);
+}
+
+.active-call-content__error {
+    margin-bottom: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-s);
+    background: var(--red-100);
+    color: var(--red-500);
+}
+
+.active-call-map {
+    display: none;
+}
+
+.active-call-page--dossier .active-call-content {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+}
+
+@media (min-width: 1024px) {
+    body {
+        overflow: hidden;
+        background: var(--gray-100);
+    }
+
+    .pechverhelper-bottom-nav {
+        display: none;
+    }
+
+    .active-call-sidebar {
+        position: fixed;
+        z-index: 20;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        width: 220px;
+        flex-direction: column;
+        padding: 24px 16px 16px;
+        background: #101728;
+        color: var(--white);
+    }
+
+    .active-call-sidebar__brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 28px;
+        color: var(--white);
+        text-decoration: none;
+    }
+
+    .active-call-sidebar__brand-mark,
+    .active-call-sidebar__avatar {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--yellow-500);
+        color: var(--black);
+        font-weight: 800;
+    }
+
+    .active-call-sidebar__nav {
+        display: grid;
+        gap: 6px;
+    }
+
+    .active-call-sidebar__link {
+        display: flex;
+        height: 44px;
+        align-items: center;
+        gap: 12px;
+        padding: 0 12px;
+        border-radius: 10px;
+        color: #9da3af;
+        text-decoration: none;
+    }
+
+    .active-call-sidebar__link--active {
+        background: var(--yellow-500);
+        color: var(--black);
+        font-weight: 700;
+    }
+
+    .active-call-sidebar__profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: auto;
+        padding: 12px;
+        border-radius: 12px;
+        background: #20263a;
+        font-size: 12px;
+    }
+
+    .active-call-sidebar__profile small {
+        display: block;
+        color: #9da3af;
+    }
+
+    .active-call-sidebar__avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+    }
+
+    .active-call-page {
+        display: grid;
+        grid-template-columns: 380px minmax(520px, 1fr);
+        min-height: 100vh;
+        margin-left: 220px;
+    }
+
+    .active-call-content {
+        padding: 32px 24px;
+    }
+
+    .active-call-card,
+    .active-call-empty,
+    .active-call-content__loading,
+    .active-call-content__error {
+        max-width: none;
+    }
+
+    .active-call-map {
+        position: relative;
+        display: block;
+        min-height: 100vh;
+        overflow: hidden;
+        background:
+            linear-gradient(var(--gray-200) 1px, transparent 1px),
+            linear-gradient(90deg, var(--gray-200) 1px, transparent 1px);
+        background-size: 120px 120px;
+    }
+
+    .active-call-map__route {
+        position: absolute;
+        background: var(--black);
+    }
+
+    .active-call-map__route--vertical {
+        top: 155px;
+        left: 180px;
+        width: 8px;
+        height: 320px;
+    }
+
+    .active-call-map__route--horizontal {
+        bottom: 125px;
+        left: 180px;
+        width: 300px;
+        height: 8px;
+    }
+
+    .active-call-map__helper,
+    .active-call-map__customer {
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        border: 8px solid var(--yellow-500);
+        border-radius: 50%;
+        background: var(--black);
+    }
+
+    .active-call-map__helper {
+        top: 140px;
+        left: 170px;
+    }
+
+    .active-call-map__customer {
+        right: 250px;
+        bottom: 110px;
+        border-color: var(--yellow-100);
+    }
+}
