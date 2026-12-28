@@ -71,4 +71,50 @@ async function loadAssignedCalls() {
     }
 }
 
+function setAvailabilityUi(available) {
+    const toggle = document.querySelector('#availability-toggle');
+    const label = document.querySelector('#availability-label');
+    const description = document.querySelector('#availability-description');
+
+    toggle.dataset.available = String(available);
+    toggle.setAttribute('aria-checked', String(available));
+    toggle.classList.toggle('assigned-calls-notice__toggle--active', available);
+    label.textContent = available ? 'Je bent beschikbaar' : 'Je bent niet beschikbaar';
+    description.textContent = available
+        ? 'Je ontvangt nieuwe oproepen in je buurt'
+        : 'Je ontvangt momenteel geen nieuwe oproepen';
+}
+
+async function changeAvailability() {
+    const toggle = document.querySelector('#availability-toggle');
+    const errorMessage = document.querySelector('#availability-error');
+    const previous = toggle.dataset.available === 'true';
+    const next = !previous;
+
+    setAvailabilityUi(next);
+    toggle.disabled = true;
+    errorMessage.hidden = true;
+
+    try {
+        const response = await fetch('../ajax/beschikbaarheid.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ available: next }),
+        });
+
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Opslaan mislukt.');
+
+        setAvailabilityUi(data.available);
+    } catch (error) {
+        setAvailabilityUi(previous);
+        errorMessage.textContent = 'Beschikbaarheid kon niet worden opgeslagen.';
+        errorMessage.hidden = false;
+        console.error(error);
+    } finally {
+        toggle.disabled = false;
+    }
+}
+
+document.querySelector('#availability-toggle')?.addEventListener('click', changeAvailability);
 loadAssignedCalls();

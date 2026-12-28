@@ -10,6 +10,8 @@ $pageTitle = 'PechPilot – Mijn oproepen';
 $firstName = trim((string) ($_SESSION['first_name'] ?? ''));
 $displayName = $firstName !== '' ? $firstName : 'Pechverhelper';
 $initials = strtoupper(substr($displayName, 0, 1));
+$employee = Employee::findByUserId((int) $_SESSION['user_id']);
+$isAvailable = $employee !== null && $employee->isAvailable();
 require __DIR__ . '/../includes/header.php';
 require __DIR__ . '/../includes/nav-pechverhelper.php';
 ?>
@@ -56,11 +58,20 @@ require __DIR__ . '/../includes/nav-pechverhelper.php';
         </div>
         <section class="assigned-calls-notice" aria-label="Beschikbaarheid">
             <span>
-                <strong>Je bent beschikbaar</strong>
-                <small>Je ontvangt nieuwe oproepen in je buurt</small>
+                <strong id="availability-label"><?= $isAvailable ? 'Je bent beschikbaar' : 'Je bent niet beschikbaar' ?></strong>
+                <small id="availability-description"><?= $isAvailable ? 'Je ontvangt nieuwe oproepen in je buurt' : 'Je ontvangt momenteel geen nieuwe oproepen' ?></small>
             </span>
-            <span class="assigned-calls-notice__toggle" aria-hidden="true"></span>
+            <button
+                type="button"
+                class="assigned-calls-notice__toggle<?= $isAvailable ? ' assigned-calls-notice__toggle--active' : '' ?>"
+                id="availability-toggle"
+                role="switch"
+                aria-checked="<?= $isAvailable ? 'true' : 'false' ?>"
+                aria-label="Beschikbaarheid"
+                data-available="<?= $isAvailable ? 'true' : 'false' ?>"
+            ></button>
         </section>
+        <p class="assigned-calls-page__availability-error" id="availability-error" role="alert" hidden></p>
     </header>
 
     <section class="assigned-calls-map" aria-label="Kaart met oproeplocaties">
