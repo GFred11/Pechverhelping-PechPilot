@@ -353,46 +353,6 @@ class AssistanceCall
     }
 
     /**
-     * Toegewezen oproepen van de ingelogde dépanneur.
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    public static function findAssignedForEmployee(int $employeeId): array
-    {
-        if ($employeeId < 1) {
-            throw new InvalidArgumentException('Employee id must be positive.');
-        }
-
-        $statement = Db::getConnection()->prepare(
-            'SELECT id, breakdown_address, problem_description, requested_at,
-                TIMESTAMPDIFF(MINUTE, requested_at, NOW()) AS waiting_minutes
-            FROM assistance_call
-            WHERE fk_employee_id = :employee_id
-                AND status = :assigned_status
-            ORDER BY requested_at DESC'
-        );
-        $statement->execute([
-            ':employee_id' => $employeeId,
-            ':assigned_status' => 'assigned',
-        ]);
-
-        $calls = [];
-        while ($row = $statement->fetch()) {
-            $calls[] = [
-                'id' => (int) $row['id'],
-                'address' => $row['breakdown_address'],
-                'problem' => $row['problem_description'],
-                'requestedAt' => $row['requested_at'],
-                'waitingMinutes' => $row['waiting_minutes'] === null
-                    ? null
-                    : max(0, (int) $row['waiting_minutes']),
-            ];
-        }
-
-        return $calls;
-    }
-
-    /**
      * Cijfers voor de kaarten boven de lijst met oproepen.
      *
      * @return array{active: int, today: int, completedToday: int}

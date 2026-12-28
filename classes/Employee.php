@@ -112,19 +112,4 @@ class Employee
 
         return $employees;
     }
-
-    public static function findIdByUserId(int $userId): ?int
-    {
-        if ($userId < 1) {
-            throw new InvalidArgumentException('User id must be positive.');
-        }
-
-        $statement = Db::getConnection()->prepare(
-            'SELECT id FROM employee WHERE fk_user_id = :user_id'
-        );
-        $statement->execute([':user_id' => $userId]);
-        $employeeId = $statement->fetchColumn();
-
-        return $employeeId === false ? null : (int) $employeeId;
-    }
 }
