@@ -304,7 +304,7 @@ class AssistanceCall
     }
 
     /**
-     * Open oproepen met klant en voertuig erbij, langst wachtende eerst.
+     * Actieve oproepen met klant, voertuig en pechverhelper erbij, oudste eerst.
      *
      * @return array<int, array<string, mixed>>
      */
@@ -312,28 +312,30 @@ class AssistanceCall
     {
         // LEFT JOIN: een oproep blijft zichtbaar, ook als klant of voertuig ontbreekt.
         $statement = Db::getConnection()->prepare(
-            'SELECT ac.id, ac.breakdown_address, ac.problem_description,
+            'SELECT ac.id, ac.status, ac.breakdown_address, ac.problem_description,
                 ac.call_no_in_year, ac.extra_fee_incl_vat, ac.requested_at,
                 TIMESTAMPDIFF(MINUTE, ac.requested_at, NOW()) AS waiting_minutes,
                 u.first_name, u.last_name, u.phone,
-                v.brand, v.model, v.licence_plate
+                v.brand, v.model, v.licence_plate,
+                eu.first_name AS helper_first, eu.last_name AS helper_last
             FROM assistance_call ac
             LEFT JOIN subscription_vehicle sv ON sv.id = ac.fk_subscription_vehicle_id
             LEFT JOIN vehicle v ON v.id = sv.fk_vehicle_id
             LEFT JOIN customer c ON c.id = v.fk_customer_id
             LEFT JOIN users u ON u.id = c.fk_user_id
-            WHERE ac.status IN (:requested_status, :legacy_open_status)
+            LEFT JOIN employee e ON e.id = ac.fk_employee_id
+            LEFT JOIN users eu ON eu.id = e.fk_user_id
+            WHERE ac.status IN (\'requested\', \'open\', \'assigned\', \'accepted\', \'en_route\', \'on_site\')
             ORDER BY ac.requested_at ASC'
         );
-        $statement->execute([
-            ':requested_status' => 'requested',
-            ':legacy_open_status' => 'open',
-        ]);
+        $statement->execute();
 
         $calls = [];
         while ($row = $statement->fetch()) {
             $calls[] = [
                 'id' => (int) $row['id'],
+                'status' => self::normalizeStoredStatus($row['status']),
+                'helperName' => trim($row['helper_first'] . ' ' . $row['helper_last']),
                 'requestedAt' => $row['requested_at'],
                 'customerName' => trim($row['first_name'] . ' ' . $row['last_name']),
                 'phone' => $row['phone'],

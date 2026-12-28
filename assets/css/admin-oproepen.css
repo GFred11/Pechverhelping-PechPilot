@@ -310,3 +310,8 @@
         border: 0;
     }
 }
+
+.badge--busy {
+    background: var(--blue-100);
+    color: var(--blue-500);
+}
