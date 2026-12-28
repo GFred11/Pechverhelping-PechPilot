@@ -3,10 +3,17 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../bootstrap.php';
 
-// TODO (issue #12): alleen een admin mag deze gegevens opvragen.
-
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+
+// Alleen een ingelogde admin mag deze gegevens opvragen (issue #12).
+// Een AJAX-bestand stuurt niet door naar login.php, maar geeft een JSON-foutmelding terug.
+if (!User::hasRole('admin')) {
+    // 401 = niet ingelogd, 403 = wel ingelogd maar geen admin
+    http_response_code(isset($_SESSION['user_id']) ? 403 : 401);
+    echo json_encode(['error' => 'Geen toegang.']);
+    exit;
+}
 
 try {
     echo json_encode(
