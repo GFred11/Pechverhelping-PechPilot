@@ -1,7 +1,15 @@
-// Haalt elke 5 seconden de open oproepen op en toont ze zonder de pagina te herladen.
+// Haalt elke 5 seconden de actieve oproepen op en toont ze zonder de pagina te herladen.
 
 const REFRESH_MS = 5000;
 const PAYOUT = '€100,00'; // vaste uitbetaling per oproep (bedrijfsregel)
+
+// Statussen zoals de server ze teruggeeft (oude namen zijn daar al omgezet).
+const STATUSES = {
+    requested: ['Wacht', 'waiting'],
+    assigned: ['Toegewezen', 'busy'],
+    en_route: ['Onderweg', 'busy'],
+    on_site: ['Ter plaatse', 'busy'],
+};
 
 const list = document.querySelector('#call-list');
 const counter = document.querySelector('#call-count');
@@ -60,8 +68,9 @@ function createRow(call) {
         createElement('span', 'customer__meta', [vehicle, call.phone].filter(Boolean).join(' · ')),
     );
 
+    const [label, tone] = STATUSES[call.status];
     const status = createElement('td', 'calls__status',
-        createElement('span', 'badge badge--waiting', 'Wacht'),
+        createElement('span', `badge badge--${tone}`, label),
     );
 
     const isNew = newIds.has(call.id);
@@ -86,7 +95,7 @@ function createRow(call) {
             createElement('span', '', formatRequested(requested)),
             createElement('span', 'customer__meta', formatWaiting(call.waitingMinutes)),
         ),
-        createElement('td', 'calls__helper', '—'),
+        createElement('td', 'calls__helper', call.helperName || '—'),
         createElement('td', 'calls__payout', PAYOUT),
     );
 }
@@ -108,8 +117,8 @@ function render(calls, stats) {
     setText(document.querySelector('#stat-active'), String(stats.active));
     setText(document.querySelector('#stat-today'), String(stats.today));
     setText(document.querySelector('#stat-completed'), `waarvan ${stats.completedToday} afgerond`);
-    setText(document.querySelector('#stat-waiting'), String(calls.length));
-    setText(counter, calls.length === 1 ? '1 open oproep' : `${calls.length} open oproepen`);
+    setText(document.querySelector('#stat-waiting'), String(calls.filter((call) => call.status === 'requested').length));
+    setText(counter, calls.length === 1 ? '1 actieve oproep' : `${calls.length} actieve oproepen`);
 }
 
 async function loadCalls() {

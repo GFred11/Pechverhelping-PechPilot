@@ -16,7 +16,7 @@ require __DIR__ . '/../includes/nav-admin.php';
 <main class="admin-main calls-page">
     <header>
         <h1>Oproepen</h1>
-        <p class="calls-page__subtitle">Open pechoproepen, live</p>
+        <p class="calls-page__subtitle">Alle actieve pechoproepen, live</p>
     </header>
 
     <ul class="stats">
