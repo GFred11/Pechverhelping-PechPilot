@@ -132,8 +132,8 @@ function errorAttributes(array $errors, string $field): string
     return isset($errors[$field]) ? ' aria-invalid="true" aria-describedby="' . e($field) . '-error"' : '';
 }
 
-$activeMenu = 'klanten';
 $pageTitle = 'PechPilot – Klant toevoegen';
+$activeMenu = 'klanten';
 require __DIR__ . '/../includes/header.php';
 require __DIR__ . '/../includes/nav-admin.php';
 ?>
@@ -141,7 +141,7 @@ require __DIR__ . '/../includes/nav-admin.php';
 
 <main class="admin-main add-customer">
     <header class="add-customer__header">
-        <a class="add-customer__back" href="klanten.php" aria-label="Terug naar klanten">
+        <a class="add-customer__back" href="klanten.php" aria-label="Terug">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
         </a>
         <div>

@@ -2,19 +2,10 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../bootstrap.php';
+require_once __DIR__ . '/../includes/admin-helpers.php';
 
 // Admindashboard (issue #35). Alleen een ingelogde admin mag deze pagina zien.
 User::requireRole('admin');
-
-function e(string $value): string
-{
-    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-}
-
-function euro(float $amount): string
-{
-    return ($amount < 0 ? '− ' : '') . '€' . number_format(abs($amount), 0, ',', '.');
-}
 
 /** Verschil met vorig jaar, of null als er niets is om mee te vergelijken. */
 function change(float $now, float $before): ?string
@@ -38,6 +29,23 @@ $report = new Report($year);
 $months = $report->months();
 $totals = Report::totals($months);
 $previous = Report::totals((new Report($year - 1))->months());
+
+// Knop "Exporteer rapport": de cijfers per maand als CSV.
+if (isset($_GET['export'])) {
+    $lines = [];
+    foreach ($months as $number => $month) {
+        $revenue = $month['subscriptions'] + $month['extra'];
+        $lines[] = array_map('strval', [
+            $number . '/' . $year,
+            number_format($month['subscriptions'], 2, ',', ''),
+            number_format($month['extra'], 2, ',', ''),
+            $month['handled'],
+            number_format($month['costs'], 2, ',', ''),
+            number_format($revenue - $month['costs'], 2, ',', ''),
+        ]);
+    }
+    sendCsv('rapport-' . $year, ['Maand', 'Abonnementen', 'Extra oproepen', 'Afgehandeld', 'Kosten', 'Winst'], $lines);
+}
 
 // Huidig jaar: klanten van vandaag. Ouder jaar: klanten op 31 december.
 $referenceDay = $year === $currentYear ? new DateTimeImmutable('today') : new DateTimeImmutable("$year-12-31");
@@ -96,6 +104,12 @@ require __DIR__ . '/../includes/nav-admin.php';
             <h1>Dashboard</h1>
             <p class="muted"><?= e($today) ?> · cijfers excl. btw</p>
         </div>
+        <div class="actions">
+        <form class="search" method="get" action="klanten.php" role="search">
+            <input type="search" name="q" placeholder="Zoek klant of nummerplaat…" aria-label="Zoek klant of nummerplaat">
+            <button type="submit">Zoek</button>
+        </form>
+        <a class="action action--round" href="oproepen.php" aria-label="Oproepen bekijken"><img src="../assets/img/icon-nav-oproepen.svg" alt="" width="20" height="20"></a>
         <form class="year-picker" method="get">
             <label for="year">Jaar</label>
             <select id="year" name="year" onchange="this.form.submit()">
@@ -105,12 +119,14 @@ require __DIR__ . '/../includes/nav-admin.php';
             </select>
             <noscript><button type="submit">Toon</button></noscript>
         </form>
+        <a class="action action--primary" href="?year=<?= $year ?>&amp;export=1">Exporteer rapport</a>
+        </div>
     </header>
 
     <ul class="kpis">
         <li class="kpi">
             <div class="kpi__head">
-                <span>Actieve klanten</span>
+                <a class="kpi__link" href="klanten.php?tab=actief">Actieve klanten</a>
                 <span class="kpi__icon"><img src="../assets/img/icon-kpi-klanten.svg" alt="" width="18" height="18"></span>
             </div>
             <strong class="kpi__value"><?= number_format($customers, 0, ',', '.') ?></strong>
@@ -124,7 +140,7 @@ require __DIR__ . '/../includes/nav-admin.php';
         </li>
         <li class="kpi">
             <div class="kpi__head">
-                <span>Afgehandelde oproepen</span>
+                <a class="kpi__link" href="pechverhelpers.php">Afgehandelde oproepen</a>
                 <span class="kpi__icon"><img src="../assets/img/icon-kpi-oproepen.svg" alt="" width="18" height="18"></span>
             </div>
             <strong class="kpi__value"><?= number_format($totals['handled'], 0, ',', '.') ?></strong>
@@ -137,7 +153,7 @@ require __DIR__ . '/../includes/nav-admin.php';
         </li>
         <li class="kpi">
             <div class="kpi__head">
-                <span>Omzet</span>
+                <a class="kpi__link" href="financien.php">Omzet</a>
                 <span class="kpi__icon"><img src="../assets/img/icon-kpi-omzet.svg" alt="" width="18" height="18"></span>
             </div>
             <strong class="kpi__value"><?= euro($totals['revenue']) ?></strong>
@@ -150,7 +166,7 @@ require __DIR__ . '/../includes/nav-admin.php';
         </li>
         <li class="kpi kpi--dark">
             <div class="kpi__head">
-                <span>Nettowinst</span>
+                <a class="kpi__link" href="financien.php">Nettowinst</a>
                 <span class="kpi__icon"><img src="../assets/img/icon-kpi-winst.svg" alt="" width="18" height="18"></span>
             </div>
             <strong class="kpi__value"><?= euro($totals['profit']) ?></strong>
