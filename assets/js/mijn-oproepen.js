@@ -25,8 +25,8 @@ function createCallCard(call) {
         'assigned-call-card__elapsed',
         formatElapsed(call.waitingMinutes)
     );
-    const button = createElement('button', 'assigned-call-card__button', 'Bekijk');
-    button.type = 'button';
+    const button = createElement('a', 'assigned-call-card__button', 'Bekijk');
+    button.href = `actief.php?id=${encodeURIComponent(call.id)}`;
 
     card.append(
         problem,
@@ -117,4 +117,5 @@ async function changeAvailability() {
 }
 
 document.querySelector('#availability-toggle')?.addEventListener('click', changeAvailability);
-loadAssignedCalls();
+// De profielpagina gebruikt dit script ook, maar heeft geen lijst met oproepen.
+if (document.querySelector('#call-list')) loadAssignedCalls();
