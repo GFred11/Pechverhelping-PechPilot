@@ -209,14 +209,15 @@
 
 .helper-active-layout {
     display: grid;
-    grid-template-columns: minmax(300px, 380px) minmax(420px, 1fr);
+    grid-template-columns: 1fr;
     gap: 24px;
+    width: 100%;
     max-width: none !important;
 }
 
 .helper-route-map {
     position: relative;
-    min-height: 620px;
+    min-height: 420px;
     overflow: hidden;
     border: 1px solid var(--gray-200);
     background:

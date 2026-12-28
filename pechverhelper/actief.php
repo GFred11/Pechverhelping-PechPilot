@@ -68,6 +68,17 @@ require __DIR__ . '/../includes/nav-pechverhelper.php';
         </section>
     <?php else: ?>
         <div class="helper-active-layout">
+            <section class="helper-route-map" aria-label="Route naar klant">
+                <article class="helper-route-map__summary">
+                    <span class="helper-route-map__icon" aria-hidden="true">⌖</span>
+                    <span><strong>Over 800 m rechtsaf</strong><small>Richting 140 Brussel</small></span>
+                    <span class="helper-route-map__time"><strong>12 min</strong><small>14:18</small></span>
+                </article>
+                <span class="helper-route-map__yellow-route" aria-hidden="true"></span>
+                <span class="helper-route-map__helper" aria-label="Jouw locatie"></span>
+                <span class="helper-route-map__customer" aria-label="Locatie klant"></span>
+            </section>
+
             <section class="helper-card">
                 <h2><?= e(trim($call['first_name'] . ' ' . $call['last_name']) ?: 'Onbekende klant') ?></h2>
                 <p class="helper-muted"><?= e((string) ($call['problem_description'] ?? 'Geen omschrijving')) ?> · <?= e(trim($call['brand'] . ' ' . $call['model'] . ' ' . $call['licence_plate'])) ?></p>
@@ -102,16 +113,6 @@ require __DIR__ . '/../includes/nav-pechverhelper.php';
                 </form>
             </section>
 
-            <section class="helper-route-map" aria-label="Route naar klant">
-                <article class="helper-route-map__summary">
-                    <span class="helper-route-map__icon" aria-hidden="true">⌖</span>
-                    <span><strong>Over 800 m rechtsaf</strong><small>Richting 140 Brussel</small></span>
-                    <span class="helper-route-map__time"><strong>12 min</strong><small>14:18</small></span>
-                </article>
-                <span class="helper-route-map__yellow-route" aria-hidden="true"></span>
-                <span class="helper-route-map__helper" aria-label="Jouw locatie"></span>
-                <span class="helper-route-map__customer" aria-label="Locatie klant"></span>
-            </section>
         </div>
     <?php endif; ?>
 </main>
