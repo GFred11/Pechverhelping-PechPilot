@@ -14,12 +14,6 @@ if (!User::hasRole('employee')) {
 }
 
 try {
-    if (!User::hasRole('employee')) {
-        http_response_code(401);
-        echo json_encode(['error' => 'Je bent niet ingelogd als dépanneur.'], JSON_THROW_ON_ERROR);
-        exit;
-    }
-
     $employeeId = null;
 
     if (isset($_SESSION['employee_id'])) {

@@ -44,9 +44,9 @@ async function loadAssignedCalls() {
     const errorMessage = document.querySelector('#call-error');
 
     try {
-        const response = await fetch('/ajax/mijn-oproepen.php');
+        const response = await fetch('../ajax/mijn-oproepen.php');
         if (response.status === 401) {
-            window.location.href = '/login.php?rol=werknemer';
+            window.location.href = '../login.php?rol=werknemer';
             return;
         }
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
