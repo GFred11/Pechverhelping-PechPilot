@@ -3,33 +3,35 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../bootstrap.php';
 
+User::requireRole('employee');
+
 $activeTab = 'oproepen';
 $pageTitle = 'PechPilot – Mijn oproepen';
 require __DIR__ . '/../includes/header.php';
 require __DIR__ . '/../includes/nav-pechverhelper.php';
 ?>
-<link rel="stylesheet" href="/assets/css/pechverhelper-oproepen.css">
+<link rel="stylesheet" href="../assets/css/pechverhelper-oproepen.css">
 
 <main class="assigned-calls-page">
     <aside class="assigned-calls-sidebar" aria-label="Pechverhelper navigatie">
-        <a class="assigned-calls-sidebar__brand" href="/pechverhelper/oproepen.php" aria-label="PechPilot">
+        <a class="assigned-calls-sidebar__brand" href="oproepen.php" aria-label="PechPilot">
             <span class="assigned-calls-sidebar__brand-mark">P</span>
             <strong>PechPilot</strong>
         </a>
         <nav class="assigned-calls-sidebar__nav" aria-label="Hoofdnavigatie">
-            <a class="assigned-calls-sidebar__link assigned-calls-sidebar__link--active" href="/pechverhelper/oproepen.php" aria-current="page">
+            <a class="assigned-calls-sidebar__link assigned-calls-sidebar__link--active" href="oproepen.php" aria-current="page">
                 <span aria-hidden="true">♧</span>
                 Oproepen
             </a>
-            <a class="assigned-calls-sidebar__link" href="/pechverhelper/actief.php">
+            <a class="assigned-calls-sidebar__link" href="actief.php">
                 <span aria-hidden="true">⌖</span>
                 Actief
             </a>
-            <a class="assigned-calls-sidebar__link" href="/pechverhelper/uitbetalingen.php">
+            <a class="assigned-calls-sidebar__link" href="uitbetalingen.php">
                 <span aria-hidden="true">€</span>
                 Uitbetalingen
             </a>
-            <a class="assigned-calls-sidebar__link" href="/pechverhelper/profiel.php">
+            <a class="assigned-calls-sidebar__link" href="profiel.php">
                 <span aria-hidden="true">♙</span>
                 Profiel
             </a>
