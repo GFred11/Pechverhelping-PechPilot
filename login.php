@@ -45,6 +45,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $_SESSION['role'] = $user->getRole();
                     $_SESSION['first_name'] = $user->getFirstName();
 
+                    if ($user->getRole() === 'employee') {
+                        $employeeId = Employee::findIdByUserId($user->getId());
+                        if ($employeeId !== null) {
+                            $_SESSION['employee_id'] = $employeeId;
+                        }
+                    }
+
                     header('Location: ' . $startPage);
                     exit;
                 }

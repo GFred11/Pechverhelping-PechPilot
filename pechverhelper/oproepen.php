@@ -3,8 +3,13 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../bootstrap.php';
 
+User::requireRole('employee');
+
 $activeTab = 'oproepen';
 $pageTitle = 'PechPilot – Mijn oproepen';
+$firstName = trim((string) ($_SESSION['first_name'] ?? ''));
+$displayName = $firstName !== '' ? $firstName : 'Pechverhelper';
+$initials = strtoupper(substr($displayName, 0, 1));
 require __DIR__ . '/../includes/header.php';
 require __DIR__ . '/../includes/nav-pechverhelper.php';
 ?>
@@ -35,9 +40,9 @@ require __DIR__ . '/../includes/nav-pechverhelper.php';
             </a>
         </nav>
         <div class="assigned-calls-sidebar__profile">
-            <span class="assigned-calls-sidebar__avatar">TV</span>
+            <span class="assigned-calls-sidebar__avatar"><?= htmlspecialchars($initials, ENT_QUOTES, 'UTF-8') ?></span>
             <span>
-                <strong>Tom Verhoeven</strong>
+                <strong><?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></strong>
                 <small>Pechverhelper</small>
             </span>
         </div>
@@ -46,8 +51,8 @@ require __DIR__ . '/../includes/nav-pechverhelper.php';
     <header class="assigned-calls-page__header">
         <p class="assigned-calls-page__eyebrow">Pechverhelper · PV-017</p>
         <div class="assigned-calls-page__title-row">
-            <h1>Hoi Tom</h1>
-            <span class="assigned-calls-page__avatar" aria-label="Tom Verhoeven">TV</span>
+            <h1>Hoi <?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></h1>
+            <span class="assigned-calls-page__avatar" aria-label="<?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($initials, ENT_QUOTES, 'UTF-8') ?></span>
         </div>
         <section class="assigned-calls-notice" aria-label="Beschikbaarheid">
             <span>

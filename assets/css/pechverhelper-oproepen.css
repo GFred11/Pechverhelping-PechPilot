@@ -122,7 +122,7 @@
     font-size: var(--fs-body-m);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1px) {
     body {
         overflow: hidden;
         background: var(--gray-100);
@@ -380,5 +380,86 @@
     .assigned-call-card__button {
         height: 40px;
         min-width: 74px;
+    }
+}
+
+@media (max-width: 1023px) {
+    .pechverhelper-bottom-nav {
+        display: flex;
+    }
+
+    .assigned-calls-sidebar {
+        display: none;
+    }
+
+    .assigned-calls-page {
+        max-width: 430px;
+        min-height: calc(100vh - 64px);
+        margin: 0 auto;
+        padding: var(--space-6) var(--space-5) 96px;
+        overflow: visible;
+        background: var(--gray-50);
+    }
+
+    .assigned-calls-page__header {
+        max-width: none;
+        margin: 0 0 var(--space-5);
+    }
+
+    .assigned-calls-page__eyebrow {
+        text-align: left;
+    }
+
+    .assigned-calls-page__title-row {
+        position: static;
+        justify-content: space-between;
+    }
+
+    .assigned-calls-page__title-row h1 {
+        font-size: var(--fs-h1);
+    }
+
+    .assigned-calls-page__avatar {
+        position: static;
+    }
+
+    .assigned-calls-notice,
+    .assigned-calls-map,
+    .assigned-calls-section {
+        display: none;
+    }
+
+    .assigned-calls-page__error,
+    .assigned-calls-page__list {
+        max-width: none;
+    }
+
+    .assigned-call-card {
+        min-height: 0;
+        padding: var(--space-4);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-l);
+        box-shadow: none;
+    }
+
+    .assigned-call-card:first-child {
+        border: 1px solid var(--gray-200);
+    }
+
+    .assigned-call-card__problem {
+        font-size: var(--fs-body-l);
+    }
+
+    .assigned-call-card__address {
+        margin: var(--space-2) 0;
+    }
+
+    .assigned-call-card__footer {
+        margin-top: var(--space-3);
+    }
+
+    .assigned-call-card__button {
+        height: 44px;
+        min-width: 88px;
     }
 }
