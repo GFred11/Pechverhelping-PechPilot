@@ -72,10 +72,6 @@
     font-weight: 600;
 }
 
-.admin-sidebar__link--disabled {
-    opacity: 0.5;
-}
-
 .admin-sidebar__user {
     display: flex;
     align-items: center;
@@ -94,6 +90,12 @@
 .admin-sidebar__user a {
     color: var(--gray-300);
     font-size: var(--fs-caption);
+}
+
+.admin-sidebar__user .admin-sidebar__profile {
+    color: var(--white);
+    font-size: var(--fs-body-m);
+    text-decoration: none;
 }
 
 .admin-sidebar__avatar {
@@ -123,7 +125,7 @@
 
     .admin-sidebar__nav {
         flex-direction: row;
-        overflow-x: auto;
+        flex-wrap: wrap;
     }
 
     .admin-sidebar__heading {
