@@ -11,7 +11,8 @@ class Overview
     public static function customers(): array
     {
         return Db::getConnection()->query(
-            "SELECT u.first_name, u.last_name, u.email, c.customer_no,
+            "SELECT c.id AS customer_id, u.is_active, u.first_name, u.last_name, u.email, c.customer_no,
+                (SELECT COUNT(*) FROM vehicle v WHERE v.fk_customer_id = c.id) AS vehicle_count,
                 s.status, s.end_date, s.included_calls,
                 (SELECT GROUP_CONCAT(CONCAT_WS(' ', v.brand, v.model, v.licence_plate) SEPARATOR ', ')
                    FROM vehicle v WHERE v.fk_customer_id = c.id) AS vehicles,

@@ -7,6 +7,10 @@
 //   $columns = ['Kolom', ...]
 //   $rows    = [['tab' => sleutel, 'cells' => [['text' => .., 'sub' => .., 'tone' => ..], ...]], ...]
 //   $action  = [label, href]                (optioneel)
+//   Optioneel per rij:  'class' => 'css-klasse'
+//   Optioneel per cel:  'key' => 'naam'  (wordt data-cell="naam", zodat JavaScript de cel terugvindt)
+//                       'button' => ['label' => .., 'data' => ['naam' => waarde, ...]]  (knop i.p.v. tekst)
+//   $afterList = pad naar een bestand dat onder de lijst getoond wordt (optioneel, bv. een venster + script)
 
 $search = trim((string) ($_GET['q'] ?? ''));
 $tab = (string) ($_GET['tab'] ?? 'alle');
@@ -110,10 +114,15 @@ require __DIR__ . '/nav-admin.php';
                 </thead>
                 <tbody>
                     <?php foreach ($visible as $row): ?>
-                        <tr>
+                        <tr<?= !empty($row['class']) ? ' class="' . e($row['class']) . '"' : '' ?>>
                             <?php foreach ($row['cells'] as $cell): ?>
-                                <td>
-                                    <?php if (isset($cell['tone'])): ?>
+                                <td<?= isset($cell['key']) ? ' data-cell="' . e($cell['key']) . '"' : '' ?>>
+                                    <?php if (isset($cell['button'])): ?>
+                                        <button class="action action--primary" type="button"
+                                            <?php foreach ($cell['button']['data'] as $name => $value): ?>
+                                                data-<?= e($name) ?>="<?= e((string) $value) ?>"
+                                            <?php endforeach; ?>><?= e($cell['button']['label']) ?></button>
+                                    <?php elseif (isset($cell['tone'])): ?>
                                         <span class="status status--<?= e($cell['tone']) ?>"><?= e($cell['text']) ?></span>
                                     <?php else: ?>
                                         <?= e($cell['text']) ?>
@@ -142,5 +151,8 @@ require __DIR__ . '/nav-admin.php';
         </div>
     </section>
 </main>
+<?php if (isset($afterList)) {
+    require $afterList;
+} ?>
 </body>
 </html>
