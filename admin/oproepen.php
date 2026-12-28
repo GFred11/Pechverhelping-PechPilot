@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../bootstrap.php';
 
-// TODO (issue #12): alleen een admin mag deze pagina zien.
+// Alleen een ingelogde admin mag deze pagina zien (issue #12).
+User::requireRole('admin');
 // TODO (issue #14): de sidebar toevoegen.
 
 $pageTitle = 'PechPilot – Oproepen';

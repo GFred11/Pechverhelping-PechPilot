@@ -33,13 +33,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } elseif (!$user->isActive()) {
                 $notActive = true;
             } else {
-                // Welke map hoort bij welke rol?
-                $startPage = match ($user->getRole()) {
-                    'admin' => 'admin/',
-                    'customer' => 'klant/',
-                    'employee' => 'pechverhelper/',
-                    default => null,
-                };
+                // Welke map hoort bij welke rol? Dat weet de User-klasse.
+                $startPage = $user->getStartPage();
 
                 if ($startPage === null) {
                     $error = 'Je account heeft nog geen rol. Neem contact op met PechPilot.';

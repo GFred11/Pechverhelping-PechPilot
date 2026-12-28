@@ -115,6 +115,11 @@ function render(calls, stats) {
 async function loadCalls() {
     try {
         const response = await fetch('../ajax/open-oproepen.php');
+        // Niet (meer) ingelogd of geen admin (issue #12): terug naar het loginscherm.
+        if (response.status === 401 || response.status === 403) {
+            window.location.href = '../login.php';
+            return;
+        }
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const data = await response.json();
