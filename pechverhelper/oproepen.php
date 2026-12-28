@@ -15,43 +15,10 @@ $isAvailable = $employee !== null && $employee->isAvailable();
 require __DIR__ . '/../includes/header.php';
 require __DIR__ . '/../includes/nav-pechverhelper.php';
 ?>
-<link rel="stylesheet" href="../assets/css/pechverhelper-oproepen.css">
 
 <main class="assigned-calls-page">
-    <aside class="assigned-calls-sidebar" aria-label="Pechverhelper navigatie">
-        <a class="assigned-calls-sidebar__brand" href="oproepen.php" aria-label="PechPilot">
-            <span class="assigned-calls-sidebar__brand-mark">P</span>
-            <strong>PechPilot</strong>
-        </a>
-        <nav class="assigned-calls-sidebar__nav" aria-label="Hoofdnavigatie">
-            <a class="assigned-calls-sidebar__link assigned-calls-sidebar__link--active" href="oproepen.php" aria-current="page">
-                <span aria-hidden="true">♧</span>
-                Oproepen
-            </a>
-            <a class="assigned-calls-sidebar__link" href="actief.php">
-                <span aria-hidden="true">⌖</span>
-                Actief
-            </a>
-            <a class="assigned-calls-sidebar__link" href="uitbetalingen.php">
-                <span aria-hidden="true">€</span>
-                Uitbetalingen
-            </a>
-            <a class="assigned-calls-sidebar__link" href="profiel.php">
-                <span aria-hidden="true">♙</span>
-                Profiel
-            </a>
-        </nav>
-        <div class="assigned-calls-sidebar__profile">
-            <span class="assigned-calls-sidebar__avatar"><?= htmlspecialchars($initials, ENT_QUOTES, 'UTF-8') ?></span>
-            <span>
-                <strong><?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></strong>
-                <small>Pechverhelper</small>
-            </span>
-        </div>
-    </aside>
-
     <header class="assigned-calls-page__header">
-        <p class="assigned-calls-page__eyebrow">Pechverhelper · PV-017</p>
+        <p class="assigned-calls-page__eyebrow">Pechverhelper · <?= htmlspecialchars((string) $employee?->getEmployeeNo(), ENT_QUOTES, 'UTF-8') ?></p>
         <div class="assigned-calls-page__title-row">
             <h1>Hoi <?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?></h1>
             <span class="assigned-calls-page__avatar" aria-label="<?= htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($initials, ENT_QUOTES, 'UTF-8') ?></span>

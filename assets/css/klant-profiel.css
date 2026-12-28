@@ -1,0 +1,106 @@
+/* K10 – profiel en voertuigen (issue #40), op basis van het PechPilot-designsysteem. */
+.profile-layout {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-6) calc(96px + env(safe-area-inset-bottom));
+}
+.profile-layout h1 { margin-bottom: var(--space-5); }
+.profile-section { margin-top: var(--space-6); }
+.profile-section h2 { font-size: var(--fs-h3); }
+.profile-section > h2 { margin-bottom: var(--space-4); }
+.profile-layout .card { padding: var(--space-4); }
+.profile-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--black);
+}
+.profile-row__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.profile-row__text strong { display: block; font-size: var(--fs-body-l); }
+.profile-muted { color: var(--gray-500); font-size: var(--fs-body-m); }
+.profile-avatar, .profile-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    background: var(--gray-100);
+    color: var(--black);
+}
+.profile-avatar { width: 52px; height: 52px; background: var(--yellow-500); font-weight: 800; }
+.profile-svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.profile-chevron { color: var(--gray-500); }
+.profile-details > summary { cursor: pointer; list-style: none; }
+.profile-details > summary::-webkit-details-marker { display: none; }
+.profile-details[open] > summary .profile-chevron { transform: rotate(90deg); }
+.profile-details > summary:focus-visible, .profile-nav a:focus-visible, .profile-logout:focus-visible {
+    outline: 3px solid var(--blue-500);
+    outline-offset: 3px;
+    border-radius: var(--radius-s);
+}
+.profile-facts { margin: 0; display: grid; gap: var(--space-3); }
+.profile-facts > div { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.profile-facts dt { color: var(--gray-500); font-size: var(--fs-body-m); }
+.profile-facts dd { margin: 0; font-size: var(--fs-body-m); font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.profile-form { display: grid; gap: var(--space-4); margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--gray-200); }
+.profile-form .btn { width: 100%; }
+.profile-form .input { min-height: 48px; }
+.profile-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.profile-fields .input-field--wide { grid-column: 1 / -1; }
+.profile-section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.profile-vehicles { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.profile-vehicles .card { padding: var(--space-4); }
+.profile-add { margin-top: var(--space-3); }
+.profile-add > summary { min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); font-weight: 700; }
+.profile-add > summary .profile-icon { width: 32px; height: 32px; background: var(--yellow-500); }
+.profile-notice { margin: var(--space-3) 0; padding: var(--space-3); border-radius: var(--radius-s); background: var(--green-100); color: var(--black); font-size: var(--fs-body-m); }
+.profile-notice--error { background: var(--red-100); }
+.profile-logout { display: block; text-align: center; padding: var(--space-4); margin-top: var(--space-5); color: var(--gray-700); font-weight: 600; }
+.profile-nav { position: fixed; z-index: 10; inset: auto 0 0; border-top: 1px solid var(--gray-200); background: var(--white); padding-bottom: env(safe-area-inset-bottom); }
+.profile-nav ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 520px; list-style: none; padding: var(--space-2); margin: 0 auto; gap: var(--space-1); }
+.profile-nav a { display: grid; min-height: 52px; place-items: center; gap: var(--space-1); text-align: center; text-decoration: none; color: var(--gray-500); font-size: var(--fs-caption); }
+.profile-nav__icon { display: grid; place-items: center; width: min(56px, 100%); height: 32px; border-radius: var(--radius-pill); }
+.profile-nav a[aria-current="page"] { color: var(--black); font-weight: 700; }
+.profile-nav a[aria-current="page"] .profile-nav__icon { background: var(--yellow-500); }
+@media (min-width: 760px) {
+    .profile-layout { padding-top: var(--space-8); }
+    .profile-columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: start; }
+}
+@media (max-width: 360px) {
+    .profile-layout { padding-inline: var(--space-4); }
+    .profile-fields { grid-template-columns: 1fr; }
+}
+
+/* SVG-symbolen zijn alleen definities, geen zichtbaar blok in Safari. */
+body > svg[hidden] { display: none; }
+
+/* Verwijderen vraagt een expliciete bevestiging, ook zonder JavaScript. */
+.profile-vehicles .profile-row { flex-wrap: wrap; }
+.profile-vehicles .profile-row__text { flex: 1 1 96px; }
+.profile-remove { margin-left: auto; }
+.profile-remove[open] { flex: 1 0 100%; }
+.profile-remove > summary, .profile-delete-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--space-2);
+    border: 1px solid var(--red-500);
+    border-radius: var(--radius-s);
+    color: var(--red-500);
+    background: var(--white);
+    font: inherit;
+    font-size: var(--fs-body-m);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+.profile-remove > summary::-webkit-details-marker { display: none; }
+.profile-remove > summary:hover, .profile-delete-button:hover { background: var(--red-100); }
+.profile-remove > summary:focus-visible, .profile-delete-button:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 3px; }
+.profile-remove > summary .profile-cancel-label, .profile-remove[open] .profile-remove-label { display: none; }
+.profile-remove[open] > summary .profile-cancel-label { display: inline; }
+.profile-remove[open] > summary { margin-left: auto; width: fit-content; color: var(--gray-700); border-color: var(--gray-200); }
+.profile-remove-form { display: grid; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-3); background: var(--red-100); border-radius: var(--radius-s); font-size: var(--fs-body-m); }
+.profile-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -7,7 +7,8 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 
 | | |
 |---|---|
-| 🌐 **Live URL** | _invullen zodra online_ |
+| 🌐 **Live URL** | https://pechpilot-web-production.up.railway.app/ |
+| 💻 **Repository** | https://github.com/GFred11/Pechverhelping-PechPilot |
 | 📋 **Projectbord** | https://github.com/users/GFred11/projects/4 |
 | 🎨 **Design (Figma)** | https://www.figma.com/design/xvAltRVd2w9HApRYl0R5R1/Pechverhelping-design |
 | 🎬 **Demovideo** | _unlisted link, max. 5 min_ |
@@ -51,7 +52,7 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 ```
 ├── bootstrap.php          Sessie + config + autoload van klassen (bovenaan elke pagina)
 ├── index.php              Startpagina
-├── classes/               OOP: Db, User, Customer, Vehicle, Subscription, AssistanceCall, …
+├── classes/               OOP: Db, User, Customer, Vehicle, Subscription, Invoice, AssistanceCall, Employee, Report, Overview
 ├── ajax/                  AJAX-endpoints (geven JSON terug)
 ├── klant/                 Schermen voor de klant
 ├── pechverhelper/         Schermen voor de dépanneur
@@ -69,6 +70,12 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 3. Kopieer `includes/config.example.php` naar `includes/config.php` en vul je databasegegevens in.
 4. Importeer `database/schema.sql` en daarna `database/seed.sql` via phpMyAdmin. Het schema verwijdert geen bestaande tabellen; importeer de testdata uit `seed.sql` slechts één keer in een lege database.
 5. Surf naar `http://localhost/Pechverhelping-PechPilot/`.
+
+## Online (Railway)
+
+- Elke merge naar `main` zet de site automatisch online (GitHub Action `.github/workflows/railway.yml`, met de `Dockerfile`).
+- De databaseverbinding online komt uit de omgevingsvariabelen van Railway (`MYSQLHOST`, `MYSQLUSER`, …); `includes/config.php` is daar niet nodig.
+- `.dockerignore` houdt `database/`, `docs/*.md`, `scripts/` en `.git` van de server: die bestanden zijn online niet te downloaden.
 
 ## Team
 

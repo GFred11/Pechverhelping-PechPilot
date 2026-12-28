@@ -6,7 +6,32 @@ $tabs = [
     'uitbetalingen' => ['label' => 'Uitbetalingen', 'href' => 'uitbetalingen.php'],
     'profiel' => ['label' => 'Profiel', 'href' => 'profiel.php'],
 ];
+$helperName = trim((string) ($_SESSION['first_name'] ?? '')) ?: 'Pechverhelper';
+$symbols = ['oproepen' => '♧', 'actief' => '⌖', 'uitbetalingen' => '€', 'profiel' => '♙'];
 ?>
+<link rel="stylesheet" href="../assets/css/pechverhelper-oproepen.css">
+<aside class="assigned-calls-sidebar" aria-label="Pechverhelper navigatie">
+    <a class="assigned-calls-sidebar__brand" href="oproepen.php" aria-label="PechPilot">
+        <span class="assigned-calls-sidebar__brand-mark">P</span>
+        <strong>PechPilot</strong>
+    </a>
+    <nav class="assigned-calls-sidebar__nav" aria-label="Hoofdnavigatie">
+        <?php foreach ($tabs as $tab => $details): ?>
+            <a class="assigned-calls-sidebar__link<?= $activeTab === $tab ? ' assigned-calls-sidebar__link--active' : '' ?>"
+                href="<?= $details['href'] ?>" <?= $activeTab === $tab ? 'aria-current="page"' : '' ?>>
+                <span aria-hidden="true"><?= $symbols[$tab] ?></span>
+                <?= $details['label'] ?>
+            </a>
+        <?php endforeach; ?>
+    </nav>
+    <a class="assigned-calls-sidebar__profile" href="profiel.php">
+        <span class="assigned-calls-sidebar__avatar"><?= htmlspecialchars(mb_strtoupper(mb_substr($helperName, 0, 1)), ENT_QUOTES, 'UTF-8') ?></span>
+        <span>
+            <strong><?= htmlspecialchars($helperName, ENT_QUOTES, 'UTF-8') ?></strong>
+            <small>Pechverhelper</small>
+        </span>
+    </a>
+</aside>
 <nav class="pechverhelper-bottom-nav" aria-label="Navigatie pechverhelper">
     <?php foreach ($tabs as $tab => $details): ?>
         <a
