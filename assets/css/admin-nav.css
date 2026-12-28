@@ -1,0 +1,145 @@
+/* Zijbalk admin – Figma: Sidebar / Admin */
+
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    width: 264px;
+    flex-direction: column;
+    gap: var(--space-8);
+    overflow-y: auto;
+    padding: 28px var(--space-5) var(--space-6);
+    background: var(--black);
+    color: var(--white);
+}
+
+.admin-main {
+    margin-left: 264px;
+}
+
+.admin-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.admin-sidebar__mark {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--yellow-500);
+}
+
+.admin-sidebar__nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.admin-sidebar__heading {
+    margin: 0;
+    color: var(--gray-500);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.admin-sidebar__link {
+    display: flex;
+    height: 46px;
+    flex: none;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0 14px;
+    border-radius: var(--radius-s);
+    color: var(--gray-300);
+    font-size: var(--fs-body-m);
+    text-decoration: none;
+}
+
+.admin-sidebar__link--active {
+    background: var(--yellow-500);
+    color: var(--black);
+    font-weight: 600;
+}
+
+.admin-sidebar__link--disabled {
+    opacity: 0.5;
+}
+
+.admin-sidebar__user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-m);
+    background: var(--gray-700);
+    font-size: var(--fs-body-m);
+}
+
+.admin-sidebar__user strong,
+.admin-sidebar__user a {
+    display: block;
+}
+
+.admin-sidebar__user a {
+    color: var(--gray-300);
+    font-size: var(--fs-caption);
+}
+
+.admin-sidebar__avatar {
+    display: grid;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--yellow-500);
+    color: var(--black);
+    font-weight: 600;
+}
+
+/* Smalle schermen: menu bovenaan, horizontaal te scrollen */
+@media (max-width: 1023px) {
+    .admin-sidebar {
+        position: static;
+        width: auto;
+        gap: var(--space-3);
+        padding: var(--space-4);
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .admin-sidebar__nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .admin-sidebar__heading {
+        display: none;
+    }
+
+    .admin-sidebar__user {
+        padding: var(--space-2);
+    }
+}
+
+/* De iconen hebben een vaste kleur; zo volgen ze de status van de link. */
+.admin-sidebar__link img {
+    filter: brightness(0) invert(0.74);
+}
+
+.admin-sidebar__link--active img {
+    filter: brightness(0);
+}
