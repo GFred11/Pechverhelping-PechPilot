@@ -308,6 +308,18 @@
     width: 220px;
 }
 
+.helper-route-map__yellow-route {
+    position: absolute;
+    z-index: 1;
+    right: 18%;
+    bottom: 210px;
+    width: 260px;
+    height: 12px;
+    background: #ffd230;
+    transform: rotate(-38deg);
+    transform-origin: right center;
+}
+
 @media (max-width: 767px) {
     .helper-active-layout {
         grid-template-columns: 1fr;

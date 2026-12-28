@@ -108,6 +108,7 @@ require __DIR__ . '/../includes/nav-pechverhelper.php';
                     <span><strong>Over 800 m rechtsaf</strong><small>Richting 140 Brussel</small></span>
                     <span class="helper-route-map__time"><strong>12 min</strong><small>14:18</small></span>
                 </article>
+                <span class="helper-route-map__yellow-route" aria-hidden="true"></span>
                 <span class="helper-route-map__helper" aria-label="Jouw locatie"></span>
                 <span class="helper-route-map__customer" aria-label="Locatie klant"></span>
             </section>
