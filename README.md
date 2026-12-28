@@ -24,6 +24,10 @@ Een medewerker (admin) voert klanten in en activeert ze. Klanten melden pech, de
 | Klant (3 oproepen) | klant3@pechpilot.test | Klant3 |
 | Klant (4 oproepen) | klant4@pechpilot.test | Klant4 |
 | Klant (niet geactiveerd) | inactief@pechpilot.test | Inactief |
+| Werknemer (Godfred) | gfred11@gmail.com | 123456 |
+| Werknemer (Jasper) | jaspxr07@gmail.com | 123456 |
+| Werknemer (Victor) | victorcoremans@gmail.com | 123456 |
+| Werknemer (Angelo) | angelocrvll@gmail.com | 123456 |
 
 ## Bedrijfsregels
 
