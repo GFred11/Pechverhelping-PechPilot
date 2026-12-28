@@ -17,9 +17,9 @@
     width: 100%;
     max-width: 430px;
     margin: 0 auto;
-    padding: var(--space-5);
-    border: 1px solid var(--gray-200);
-    border-radius: var(--radius-l);
+    padding: var(--space-4) var(--space-5);
+    border: 0;
+    border-radius: 0;
     background: var(--white);
 }
 
@@ -50,8 +50,8 @@
 }
 
 .active-call-card__customer {
-    margin-top: var(--space-4);
-    font-size: var(--fs-h2);
+    margin-top: var(--space-3);
+    font-size: 22px;
 }
 
 .active-call-card__details,
@@ -63,7 +63,7 @@
 .active-call-card__progress {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    margin: var(--space-5) 0 var(--space-3);
+    margin: var(--space-4) 0 var(--space-3);
     padding-top: 10px;
     border-top: 4px solid var(--gray-200);
 }
@@ -103,6 +103,11 @@
     cursor: pointer;
 }
 
+.active-call-card__button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
 .active-call-card__elapsed {
     margin: var(--space-2) 0 var(--space-4);
 }
@@ -135,6 +140,10 @@
 }
 
 .active-call-map {
+    display: none;
+}
+
+.active-call-map__summary {
     display: none;
 }
 
@@ -235,13 +244,16 @@
 
     .active-call-page {
         display: grid;
-        grid-template-columns: 380px minmax(520px, 1fr);
+        grid-template-columns: 340px minmax(520px, 1fr);
         min-height: 100vh;
         margin-left: 220px;
     }
 
     .active-call-content {
-        padding: 32px 24px;
+        z-index: 4;
+        padding: 18px 16px;
+        border-right: 1px solid var(--gray-200);
+        background: var(--white);
     }
 
     .active-call-card,
@@ -251,6 +263,10 @@
         max-width: none;
     }
 
+    .active-call-card {
+        padding: 0;
+    }
+
     .active-call-map {
         position: relative;
         display: block;
@@ -258,8 +274,81 @@
         overflow: hidden;
         background:
             linear-gradient(var(--gray-200) 1px, transparent 1px),
-            linear-gradient(90deg, var(--gray-200) 1px, transparent 1px);
-        background-size: 120px 120px;
+            linear-gradient(90deg, var(--gray-200) 1px, transparent 1px),
+            var(--gray-50);
+        background-size: 180px 180px;
+    }
+
+    .active-call-map__summary {
+        position: absolute;
+        z-index: 5;
+        top: 22px;
+        left: 32px;
+        display: grid;
+        grid-template-columns: 38px 1fr auto;
+        width: 320px;
+        min-height: 58px;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 14px;
+        background: #101728;
+        color: var(--white);
+    }
+
+    .active-call-map__summary-icon {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--yellow-500);
+        color: var(--black);
+        font-size: 18px;
+    }
+
+    .active-call-map__summary-text,
+    .active-call-map__summary-time {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .active-call-map__summary-text strong,
+    .active-call-map__summary-time strong {
+        font-size: var(--fs-caption);
+    }
+
+    .active-call-map__summary-text small,
+    .active-call-map__summary-time small {
+        color: #b5bac5;
+        font-size: 9px;
+    }
+
+    .active-call-map__summary-time {
+        align-items: flex-end;
+    }
+
+    .active-call-map::before,
+    .active-call-map::after {
+        position: absolute;
+        right: 220px;
+        bottom: -120px;
+        width: 18px;
+        height: 720px;
+        background: #ffdca6;
+        content: "";
+        transform: rotate(38deg);
+        transform-origin: bottom;
+    }
+
+    .active-call-map::after {
+        right: auto;
+        left: 120px;
+        bottom: -180px;
+        width: 12px;
+        height: 520px;
+        background: #ffd230;
+        transform: rotate(-42deg);
     }
 
     .active-call-map__route {
@@ -268,17 +357,17 @@
     }
 
     .active-call-map__route--vertical {
-        top: 155px;
-        left: 180px;
-        width: 8px;
-        height: 320px;
+        top: 145px;
+        left: 43%;
+        width: 7px;
+        height: 340px;
     }
 
     .active-call-map__route--horizontal {
-        bottom: 125px;
-        left: 180px;
-        width: 300px;
-        height: 8px;
+        bottom: 170px;
+        left: 43%;
+        width: 310px;
+        height: 7px;
     }
 
     .active-call-map__helper,
@@ -292,13 +381,42 @@
     }
 
     .active-call-map__helper {
-        top: 140px;
-        left: 170px;
+        top: 128px;
+        left: calc(43% - 20px);
     }
 
     .active-call-map__customer {
-        right: 250px;
-        bottom: 110px;
+        right: 28%;
+        bottom: 150px;
         border-color: var(--yellow-100);
+    }
+}
+
+@media (max-width: 1023px) {
+    .active-call-content {
+        min-height: calc(100vh - 64px);
+        padding: var(--space-4) var(--space-4) 88px;
+        background: var(--white);
+    }
+
+    .active-call-card {
+        border: 0;
+        border-bottom: 1px solid var(--gray-200);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .active-call-map {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        display: block;
+        background: var(--gray-50);
+        opacity: 0.08;
+    }
+
+    .active-call-page--dossier .active-call-content {
+        min-height: 100vh;
+        background: var(--gray-50);
     }
 }

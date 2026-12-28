@@ -47,6 +47,25 @@ function createActiveCall(call) {
     button.addEventListener('click', () => markOnSite(call.id, button));
 
     card.append(header, customer, details, progress, elapsed, button);
+
+    const map = document.querySelector('#active-call-map');
+    map.replaceChildren(
+        createElement('article', 'active-call-map__summary',
+            createElement('span', 'active-call-map__summary-icon', '⌖'),
+            createElement('span', 'active-call-map__summary-text',
+                createElement('strong', '', 'Over 800 m rechtsaf'),
+                createElement('small', '', 'Richting 140 Brussel')
+            ),
+            createElement('span', 'active-call-map__summary-time',
+                createElement('strong', '', '12 min'),
+                createElement('small', '', '14:18')
+            )
+        ),
+        createElement('div', 'active-call-map__route active-call-map__route--vertical'),
+        createElement('div', 'active-call-map__route active-call-map__route--horizontal'),
+        createElement('span', 'active-call-map__helper', ''),
+        createElement('span', 'active-call-map__customer', '')
+    );
     return card;
 }
 
