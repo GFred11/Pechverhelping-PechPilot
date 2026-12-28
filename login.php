@@ -54,8 +54,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     exit;
                 }
             }
-        } catch (PDOException $e) {
-            $error = 'Er ging iets mis met de verbinding. Probeer het later opnieuw.';
+        } catch (Exception $e) {
+            // Bv. geen verbinding met de database: toon een gewone melding, geen technische fout.
+            $error = 'Er ging iets mis. Probeer het later opnieuw.';
         }
     }
 }

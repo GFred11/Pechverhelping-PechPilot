@@ -132,7 +132,7 @@ class User
 
         $user = new self();
         $user->setId((int) $row['id']);
-        $user->email = $row['email'];
+        $user->setEmail($row['email']);
         $user->setPasswordHash($row['password_hash']);
         $user->setRole($row['role'] ?? 'user');
         $user->setFirstName($row['first_name']);
